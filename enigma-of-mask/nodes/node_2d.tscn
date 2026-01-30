@@ -1,12 +1,7 @@
-[gd_scene load_steps=6 format=3 uid="uid://fh8q3c6p388o"]
+[gd_scene load_steps=5 format=3 uid="uid://fh8q3c6p388o"]
 
-[ext_resource type="Script" uid="uid://d1y7gbmapi1fd" path="res://scripts/character_body_2d.gd" id="1_17her"]
-
-[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_dwcx5"]
-radius = 10.137948
-height = 37.350334
-
-[sub_resource type="CapsuleMesh" id="CapsuleMesh_17her"]
+[ext_resource type="PackedScene" uid="uid://t5ffknvt7e24" path="res://nodes/character_body_2d.tscn" id="1_papbn"]
+[ext_resource type="PackedScene" uid="uid://c5qvs1giwbjcn" path="res://nodes/Spider.tscn" id="2_qscmc"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_17her"]
 size = Vector2(54, 22)
@@ -15,30 +10,30 @@ size = Vector2(54, 22)
 
 [node name="Node2D" type="Node2D"]
 
-[node name="CharacterBody2D" type="CharacterBody2D" parent="."]
+[node name="Character" parent="." instance=ExtResource("1_papbn")]
 position = Vector2(53, -2)
-scale = Vector2(0.52000123, 0.60000026)
-script = ExtResource("1_17her")
+
+[node name="Camera2D" type="Camera2D" parent="Character"]
+zoom = Vector2(3.14, 3.14)
+
+[node name="Ground" type="StaticBody2D" parent="."]
+position = Vector2(559, 228.00002)
+scale = Vector2(19.9381, 0.5546846)
+collision_mask = 128
 metadata/_edit_group_ = true
 
-[node name="Sprite2D" type="Sprite2D" parent="CharacterBody2D"]
-
-[node name="CollisionShape2D" type="CollisionShape2D" parent="CharacterBody2D"]
-scale = Vector2(1.8741465, 1.8741465)
-shape = SubResource("CapsuleShape2D_dwcx5")
-
-[node name="MeshInstance2D" type="MeshInstance2D" parent="CharacterBody2D"]
-scale = Vector2(38.420002, 35.608784)
-mesh = SubResource("CapsuleMesh_17her")
-
-[node name="StaticBody2D" type="StaticBody2D" parent="."]
-position = Vector2(87, 159)
-scale = Vector2(2.6181037, 0.5546846)
-metadata/_edit_group_ = true
-
-[node name="CollisionShape2D" type="CollisionShape2D" parent="StaticBody2D"]
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Ground"]
 shape = SubResource("RectangleShape2D_17her")
 
-[node name="MeshInstance2D" type="MeshInstance2D" parent="StaticBody2D"]
+[node name="MeshInstance2D" type="MeshInstance2D" parent="Ground"]
 scale = Vector2(54.5, 22.499998)
 mesh = SubResource("BoxMesh_papbn")
+
+[node name="Spider" parent="." instance=ExtResource("2_qscmc")]
+position = Vector2(230, 208)
+
+[node name="Spider2" parent="." instance=ExtResource("2_qscmc")]
+position = Vector2(270, 208)
+
+[node name="Spider3" parent="." instance=ExtResource("2_qscmc")]
+position = Vector2(310, 208)

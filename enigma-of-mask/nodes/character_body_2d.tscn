@@ -1,0 +1,25 @@
+[gd_scene load_steps=4 format=3 uid="uid://t5ffknvt7e24"]
+
+[ext_resource type="Script" uid="uid://d1y7gbmapi1fd" path="res://scripts/character_body_2d.gd" id="1_yuc7q"]
+
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_dwcx5"]
+radius = 10.137948
+height = 37.350334
+
+[sub_resource type="CapsuleMesh" id="CapsuleMesh_17her"]
+
+[node name="CharacterBody2D" type="CharacterBody2D"]
+scale = Vector2(0.52000123, 0.60000026)
+collision_layer = 128
+script = ExtResource("1_yuc7q")
+metadata/_edit_group_ = true
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+scale = Vector2(1.8741465, 1.8741465)
+shape = SubResource("CapsuleShape2D_dwcx5")
+
+[node name="MeshInstance2D" type="MeshInstance2D" parent="."]
+scale = Vector2(38.420002, 35.608784)
+mesh = SubResource("CapsuleMesh_17her")

@@ -1,28 +1,53 @@
-[gd_scene load_steps=4 format=3 uid="uid://c5qvs1giwbjcn"]
+[gd_scene load_steps=6 format=3 uid="uid://c5qvs1giwbjcn"]
+
+[ext_resource type="Script" uid="uid://c3r5yimg4anq1" path="res://scripts/path_follow_2d.gd" id="1_hdm4y"]
 
 [sub_resource type="Curve2D" id="Curve2D_3suwb"]
 _data = {
-"points": PackedVector2Array(0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 337, 0)
+"points": PackedVector2Array(0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 144, 0)
 }
 point_count = 2
 
-[sub_resource type="CircleShape2D" id="CircleShape2D_3suwb"]
-
 [sub_resource type="SphereMesh" id="SphereMesh_hdm4y"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_hdm4y"]
+size = Vector2(14, 5.4272995)
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_frs25"]
 
 [node name="Spider" type="Path2D"]
 curve = SubResource("Curve2D_3suwb")
 
 [node name="PathFollow2D" type="PathFollow2D" parent="."]
 rotates = false
+loop = false
+script = ExtResource("1_hdm4y")
+speed = 50.0
 
 [node name="CharacterBody2D" type="CharacterBody2D" parent="PathFollow2D"]
-
-[node name="CollisionShape2D" type="CollisionShape2D" parent="PathFollow2D/CharacterBody2D"]
-scale = Vector2(0.65000004, 0.65000004)
-shape = SubResource("CircleShape2D_3suwb")
+safe_margin = 0.001
 
 [node name="MeshInstance2D" type="MeshInstance2D" parent="PathFollow2D/CharacterBody2D"]
 modulate = Color(0.20154047, 0.2221922, 0.24564403, 1)
-scale = Vector2(13, 13)
+scale = Vector2(26.2, 26.2)
 mesh = SubResource("SphereMesh_hdm4y")
+
+[node name="deathable" type="Area2D" parent="PathFollow2D/CharacterBody2D"]
+collision_layer = 0
+collision_mask = 128
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="PathFollow2D/CharacterBody2D/deathable"]
+position = Vector2(0, -14.5835495)
+scale = Vector2(1.8053799, -0.5835498)
+shape = SubResource("RectangleShape2D_hdm4y")
+
+[node name="killable" type="Area2D" parent="PathFollow2D/CharacterBody2D"]
+collision_layer = 0
+collision_mask = 128
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="PathFollow2D/CharacterBody2D/killable"]
+scale = Vector2(1.4, 1.4)
+shape = SubResource("CircleShape2D_frs25")
+
+[connection signal="body_entered" from="PathFollow2D/CharacterBody2D/deathable" to="PathFollow2D" method="_on_deathable_body_entered"]
+[connection signal="body_entered" from="PathFollow2D/CharacterBody2D/killable" to="PathFollow2D" method="_on_killable_body_entered"]
