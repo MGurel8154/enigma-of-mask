@@ -1,0 +1,44 @@
+[gd_scene load_steps=6 format=3 uid="uid://fh8q3c6p388o"]
+
+[ext_resource type="Script" uid="uid://d1y7gbmapi1fd" path="res://scripts/character_body_2d.gd" id="1_17her"]
+
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_dwcx5"]
+radius = 10.137948
+height = 37.350334
+
+[sub_resource type="CapsuleMesh" id="CapsuleMesh_17her"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_17her"]
+size = Vector2(54, 22)
+
+[sub_resource type="BoxMesh" id="BoxMesh_papbn"]
+
+[node name="Node2D" type="Node2D"]
+
+[node name="CharacterBody2D" type="CharacterBody2D" parent="."]
+position = Vector2(53, -2)
+scale = Vector2(0.52000123, 0.60000026)
+script = ExtResource("1_17her")
+metadata/_edit_group_ = true
+
+[node name="Sprite2D" type="Sprite2D" parent="CharacterBody2D"]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="CharacterBody2D"]
+scale = Vector2(1.8741465, 1.8741465)
+shape = SubResource("CapsuleShape2D_dwcx5")
+
+[node name="MeshInstance2D" type="MeshInstance2D" parent="CharacterBody2D"]
+scale = Vector2(38.420002, 35.608784)
+mesh = SubResource("CapsuleMesh_17her")
+
+[node name="StaticBody2D" type="StaticBody2D" parent="."]
+position = Vector2(87, 159)
+scale = Vector2(2.6181037, 0.5546846)
+metadata/_edit_group_ = true
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="StaticBody2D"]
+shape = SubResource("RectangleShape2D_17her")
+
+[node name="MeshInstance2D" type="MeshInstance2D" parent="StaticBody2D"]
+scale = Vector2(54.5, 22.499998)
+mesh = SubResource("BoxMesh_papbn")
