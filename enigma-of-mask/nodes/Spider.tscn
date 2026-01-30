@@ -1,4 +1,4 @@
-[gd_scene load_steps=6 format=3 uid="uid://c5qvs1giwbjcn"]
+[gd_scene format=3 uid="uid://c5qvs1giwbjcn"]
 
 [ext_resource type="Script" uid="uid://c3r5yimg4anq1" path="res://scripts/path_follow_2d.gd" id="1_hdm4y"]
 
@@ -14,38 +14,39 @@ point_count = 2
 size = Vector2(14, 5.4272995)
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_frs25"]
+radius = 9.5
 
-[node name="Spider" type="Path2D"]
+[node name="Spider" type="Path2D" unique_id=2090633716]
 curve = SubResource("Curve2D_3suwb")
 
-[node name="PathFollow2D" type="PathFollow2D" parent="."]
+[node name="PathFollow2D" type="PathFollow2D" parent="." unique_id=1387424830]
 rotates = false
 loop = false
 script = ExtResource("1_hdm4y")
 speed = 50.0
 
-[node name="CharacterBody2D" type="CharacterBody2D" parent="PathFollow2D"]
+[node name="CharacterBody2D" type="CharacterBody2D" parent="PathFollow2D" unique_id=394445436]
 safe_margin = 0.001
 
-[node name="MeshInstance2D" type="MeshInstance2D" parent="PathFollow2D/CharacterBody2D"]
+[node name="MeshInstance2D" type="MeshInstance2D" parent="PathFollow2D/CharacterBody2D" unique_id=777951707]
 modulate = Color(0.20154047, 0.2221922, 0.24564403, 1)
 scale = Vector2(26.2, 26.2)
 mesh = SubResource("SphereMesh_hdm4y")
 
-[node name="deathable" type="Area2D" parent="PathFollow2D/CharacterBody2D"]
+[node name="deathable" type="Area2D" parent="PathFollow2D/CharacterBody2D" unique_id=167490234]
 collision_layer = 0
 collision_mask = 128
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="PathFollow2D/CharacterBody2D/deathable"]
+[node name="CollisionShape2D" type="CollisionShape2D" parent="PathFollow2D/CharacterBody2D/deathable" unique_id=1592833854]
 position = Vector2(0, -14.5835495)
-scale = Vector2(1.8053799, -0.5835498)
+scale = Vector2(1.568094, -0.35178423)
 shape = SubResource("RectangleShape2D_hdm4y")
 
-[node name="killable" type="Area2D" parent="PathFollow2D/CharacterBody2D"]
+[node name="killable" type="Area2D" parent="PathFollow2D/CharacterBody2D" unique_id=33767081]
 collision_layer = 0
 collision_mask = 128
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="PathFollow2D/CharacterBody2D/killable"]
+[node name="CollisionShape2D" type="CollisionShape2D" parent="PathFollow2D/CharacterBody2D/killable" unique_id=1362154337]
 scale = Vector2(1.4, 1.4)
 shape = SubResource("CircleShape2D_frs25")
 

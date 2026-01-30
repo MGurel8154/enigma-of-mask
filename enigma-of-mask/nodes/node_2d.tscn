@@ -1,4 +1,4 @@
-[gd_scene load_steps=5 format=3 uid="uid://fh8q3c6p388o"]
+[gd_scene format=3 uid="uid://fh8q3c6p388o"]
 
 [ext_resource type="PackedScene" uid="uid://t5ffknvt7e24" path="res://nodes/character_body_2d.tscn" id="1_papbn"]
 [ext_resource type="PackedScene" uid="uid://c5qvs1giwbjcn" path="res://nodes/Spider.tscn" id="2_qscmc"]
@@ -8,32 +8,32 @@ size = Vector2(54, 22)
 
 [sub_resource type="BoxMesh" id="BoxMesh_papbn"]
 
-[node name="Node2D" type="Node2D"]
+[node name="Node2D" type="Node2D" unique_id=75975413]
 
-[node name="Character" parent="." instance=ExtResource("1_papbn")]
+[node name="Character" parent="." unique_id=1961648098 instance=ExtResource("1_papbn")]
 position = Vector2(53, -2)
 
-[node name="Camera2D" type="Camera2D" parent="Character"]
-zoom = Vector2(3.14, 3.14)
+[node name="Camera2D" type="Camera2D" parent="Character" unique_id=595733044]
+zoom = Vector2(1.4, 1.4)
 
-[node name="Ground" type="StaticBody2D" parent="."]
+[node name="Ground" type="StaticBody2D" parent="." unique_id=455342571]
 position = Vector2(559, 228.00002)
 scale = Vector2(19.9381, 0.5546846)
 collision_mask = 128
 metadata/_edit_group_ = true
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="Ground"]
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Ground" unique_id=4488641]
 shape = SubResource("RectangleShape2D_17her")
 
-[node name="MeshInstance2D" type="MeshInstance2D" parent="Ground"]
+[node name="MeshInstance2D" type="MeshInstance2D" parent="Ground" unique_id=144944338]
 scale = Vector2(54.5, 22.499998)
 mesh = SubResource("BoxMesh_papbn")
 
-[node name="Spider" parent="." instance=ExtResource("2_qscmc")]
+[node name="Spider" parent="." unique_id=1138655537 instance=ExtResource("2_qscmc")]
 position = Vector2(230, 208)
 
-[node name="Spider2" parent="." instance=ExtResource("2_qscmc")]
+[node name="Spider2" parent="." unique_id=1181194769 instance=ExtResource("2_qscmc")]
 position = Vector2(270, 208)
 
-[node name="Spider3" parent="." instance=ExtResource("2_qscmc")]
+[node name="Spider3" parent="." unique_id=582341747 instance=ExtResource("2_qscmc")]
 position = Vector2(310, 208)

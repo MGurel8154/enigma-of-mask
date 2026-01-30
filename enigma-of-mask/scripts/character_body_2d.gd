@@ -1,6 +1,5 @@
 extends CharacterBody2D
 
-
 const SPEED = 300.0
 const JUMP_VELOCITY = -400.0
 
@@ -23,13 +22,6 @@ func _physics_process(delta: float) -> void:
         velocity.x = move_toward(velocity.x, 0, SPEED)
 
     move_and_slide()
-    # for i in get_slide_collision_count():
-    #     var collision = get_slide_collision(i)
-    #     var collider = collision.get_collider() # Çarptığımız nesne
-    #
-    #     # Eğer çarptığımız nesne "Enemy" grubundaysa
-    #     if collider.name:
-    #         death()
 
 func bounce():
     velocity.y = JUMP_VELOCITY
