@@ -1,0 +1,28 @@
+[gd_scene load_steps=4 format=3 uid="uid://c5qvs1giwbjcn"]
+
+[sub_resource type="Curve2D" id="Curve2D_3suwb"]
+_data = {
+"points": PackedVector2Array(0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 337, 0)
+}
+point_count = 2
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_3suwb"]
+
+[sub_resource type="SphereMesh" id="SphereMesh_hdm4y"]
+
+[node name="Spider" type="Path2D"]
+curve = SubResource("Curve2D_3suwb")
+
+[node name="PathFollow2D" type="PathFollow2D" parent="."]
+rotates = false
+
+[node name="CharacterBody2D" type="CharacterBody2D" parent="PathFollow2D"]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="PathFollow2D/CharacterBody2D"]
+scale = Vector2(0.65000004, 0.65000004)
+shape = SubResource("CircleShape2D_3suwb")
+
+[node name="MeshInstance2D" type="MeshInstance2D" parent="PathFollow2D/CharacterBody2D"]
+modulate = Color(0.20154047, 0.2221922, 0.24564403, 1)
+scale = Vector2(13, 13)
+mesh = SubResource("SphereMesh_hdm4y")
