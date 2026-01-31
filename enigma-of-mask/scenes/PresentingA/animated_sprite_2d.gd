@@ -8,6 +8,7 @@ extends AnimatedSprite2D
 var default_duration = 0.2
 
 signal custom_animation_ended
+signal on_frame
 
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
@@ -19,6 +20,7 @@ func play_custom_animation():
     for j in range(loop_count):
         for i in sprite_frames.get_frame_count(animation):
             frame = i
+            on_frame.emit(i)
 
             var wait_time = frame_durations.get(i, default_duration)
 

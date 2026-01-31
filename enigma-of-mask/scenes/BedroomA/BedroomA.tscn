@@ -4,6 +4,7 @@
 [ext_resource type="Script" uid="uid://bo580qrprhiso" path="res://scenes/BedroomA/bedroom_a.gd" id="1_d7m40"]
 [ext_resource type="Script" uid="uid://bxup4jpls6co2" path="res://scenes/PresentingA/animated_sprite_2d.gd" id="2_4pt57"]
 [ext_resource type="Shader" uid="uid://bkqp30vowwktk" path="res://shaders/crt_vhs.gdshader" id="3_jakhu"]
+[ext_resource type="AudioStream" uid="uid://bagxu06jx6gab" path="res://fx/door.wav" id="5_oo5sq"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_4pt57"]
 atlas = ExtResource("1_ap18x")
@@ -79,6 +80,7 @@ anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 color = Color(0.10822462, 0.10822461, 0.10822461, 1)
+metadata/_edit_use_anchors_ = true
 
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=220957045]
 position = Vector2(960, 540)
@@ -103,3 +105,7 @@ anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
+metadata/_edit_use_anchors_ = true
+
+[node name="DoorSound" type="AudioStreamPlayer" parent="." unique_id=1032027396]
+stream = ExtResource("5_oo5sq")

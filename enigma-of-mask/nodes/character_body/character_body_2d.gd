@@ -11,10 +11,23 @@ var can_control:= true
 enum masks { GAS_MASK, BLACK_MASK, NO_MASK }
 var current_mask: masks = masks.NO_MASK
 
+var mask_names = {
+    masks.GAS_MASK: "gas_mask",
+    masks.BLACK_MASK: "black_mask",
+    masks.NO_MASK: "mask_down",
+}
+
 func _physics_process(delta: float) -> void:
+    if velocity.y > 0:
+        animated_sprite.play(mask_names[current_mask] + "_hover_down")
+    if velocity.y < 0:
+        animated_sprite.play(mask_names[current_mask] + "_hover_up")
+
     # Add the gravity.
     if not is_on_floor():
         velocity += get_gravity() * delta
+
+
 
     # Handle jump.
     if Input.is_action_just_pressed("jump") and is_on_floor():
@@ -27,7 +40,8 @@ func _physics_process(delta: float) -> void:
         if can_control:
             velocity.x = direction * SPEED
 
-        animated_sprite.play("mask_down_run")
+        if is_on_floor():
+            animated_sprite.play(mask_names[current_mask] + "_run")
         if velocity.x < 0:
             animated_sprite.flip_h = true
         if velocity.x > 0:
@@ -38,7 +52,8 @@ func _physics_process(delta: float) -> void:
         else: 
             velocity.x = move_toward(velocity.x, 0, 2)
 
-        animated_sprite.play("mask_down_idle")
+        if is_on_floor():
+            animated_sprite.play(mask_names[current_mask] + "_idle")
 
     move_and_slide()
 

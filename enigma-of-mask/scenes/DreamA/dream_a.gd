@@ -1,6 +1,8 @@
 extends Node2D
 
 @onready var character_camera: Camera2D = get_node("Character/Camera2D")
+@onready var audio_stream_player: AudioStreamPlayer = get_node("MusicPlayer")
+@onready var boo_stream_player: AudioStreamPlayer = get_node("BooPlayer")
 
 @export var camera_focus_time = 2
 @export var first_phase_time = 5
@@ -17,7 +19,8 @@ func _ready():
 
     await get_tree().create_timer(first_phase_time).timeout
     get_phase2()
-    character_camera.shake_camera.emit(true)
     
 func get_phase2():
-    pass
+    character_camera.shake_camera.emit(true)
+    audio_stream_player.pitch_scale = 0.5
+    boo_stream_player.play()
