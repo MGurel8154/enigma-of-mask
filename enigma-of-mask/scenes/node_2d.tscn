@@ -3,7 +3,7 @@
 [ext_resource type="PackedScene" uid="uid://t5ffknvt7e24" path="res://nodes/character_body/character_body_2d.tscn" id="1_rnjyy"]
 [ext_resource type="PackedScene" uid="uid://c5qvs1giwbjcn" path="res://nodes/spider/Spider.tscn" id="2_4vge2"]
 [ext_resource type="PackedScene" uid="uid://bjh60874ikjp2" path="res://nodes/door/door.tscn" id="3_04qyp"]
-[ext_resource type="PackedScene" uid="uid://wue6jr1pdwsw" path="res://scenes/PresentingB/PresentingB.tscn" id="4_4vge2"]
+[ext_resource type="PackedScene" uid="uid://c4uret1vcw8sh" path="res://nodes/boost_pipe/boost_pipe.tscn" id="5_04qyp"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_17her"]
 size = Vector2(54, 22)
@@ -43,4 +43,7 @@ position = Vector2(310, 208)
 [node name="Door" parent="." unique_id=43146195 instance=ExtResource("3_04qyp")]
 z_index = -1
 position = Vector2(485, 196.8)
-destination_scene = ExtResource("4_4vge2")
+destination_scene_name = "presenting_a"
+
+[node name="BoostPipe" parent="." unique_id=417493818 instance=ExtResource("5_04qyp")]
+position = Vector2(690, 222)

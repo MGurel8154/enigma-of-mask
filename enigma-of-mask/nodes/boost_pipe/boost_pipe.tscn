@@ -1,0 +1,42 @@
+[gd_scene format=3 uid="uid://c4uret1vcw8sh"]
+
+[ext_resource type="Script" uid="uid://dj5e1b1ku6kwc" path="res://nodes/boost_pipe/boost_pipe.gd" id="1_3li4s"]
+
+[sub_resource type="Gradient" id="Gradient_rd2kn"]
+offsets = PackedFloat32Array(0, 0.43464053, 1)
+colors = PackedColorArray(0.6715141, 0.67151415, 0.6715141, 1, 0.81428736, 0.8142874, 0.81428736, 1, 1, 1, 1, 1)
+
+[sub_resource type="GradientTexture1D" id="GradientTexture1D_3li4s"]
+gradient = SubResource("Gradient_rd2kn")
+
+[sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_y7an1"]
+particle_flag_disable_z = true
+emission_shape = 3
+emission_box_extents = Vector3(12.07, 1, 1)
+angle_min = -185.4
+angle_max = 123.60001
+direction = Vector3(0, -1, 0)
+spread = 0.0
+initial_velocity_max = 141.62999
+color_ramp = SubResource("GradientTexture1D_3li4s")
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_rd2kn"]
+size = Vector2(24, 22)
+
+[node name="BoostPipe" type="Node2D" unique_id=417493818]
+script = ExtResource("1_3li4s")
+
+[node name="GPUParticles2D" type="GPUParticles2D" parent="." unique_id=1461933397]
+amount = 200
+randomness = 0.76
+process_material = SubResource("ParticleProcessMaterial_y7an1")
+
+[node name="BoostArea" type="Area2D" parent="." unique_id=1570941830]
+collision_layer = 0
+collision_mask = 128
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="BoostArea" unique_id=1125418615]
+position = Vector2(0, -11)
+shape = SubResource("RectangleShape2D_rd2kn")
+
+[connection signal="body_entered" from="BoostArea" to="." method="_on_boost_area_body_entered"]

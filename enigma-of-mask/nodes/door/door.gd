@@ -2,7 +2,7 @@ extends StaticBody2D
 
 var player_in_range = false
 
-@export var destination_scene: PackedScene
+@export var destination_scene_name: String
 @onready var sprite = $MeshInstance2D
 @onready var label = $Label
 
@@ -27,4 +27,4 @@ func _input(event):
         key_pressed()
 
 func key_pressed():
-    Game.ChangeToScene(destination_scene)
+    Game.goto_scene(destination_scene_name)
