@@ -115,6 +115,7 @@ build_mode = 1
 polygon = PackedVector2Array(-2.3071404, 448.90375, 1.3541908, 497.58008, 5.2663, 549.86206, 9.880581, 564.28467, 19.510384, 575.1016, 32.29997, 560.679, 41.779305, 450.7066, 41.779305, 450.7066, 42.631943, 436.284, 42.631943, -248.79005, -2.4576073, -241.57875)
 
 [node name="shader" type="CanvasLayer" parent="." unique_id=982409716]
+visible = false
 
 [node name="ColorRect" type="ColorRect" parent="shader" unique_id=249527099]
 material = SubResource("ShaderMaterial_ynpp1")
