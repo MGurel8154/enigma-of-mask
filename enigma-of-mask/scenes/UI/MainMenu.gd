@@ -4,6 +4,7 @@ extends Node
 @onready var settings: Control = get_node("CanvasLayer/Settings")
 @onready var settings_button: Button = get_node("CanvasLayer/Menu/%Options")
 @onready var back_button: Button = get_node("CanvasLayer/Settings/%Back")
+@onready var start_button: Button = get_node("CanvasLayer/Menu/%Start")
 
 @onready var master_slider: Slider = get_node("CanvasLayer/Settings/%MasterSlider")
 @onready var music_slider: Slider = get_node("CanvasLayer/Settings/%MusicSlider")
@@ -12,6 +13,7 @@ extends Node
 
 func _ready():
   # Buttons
+  start_button.pressed.connect(_on_start_button_pressed)
   settings_button.pressed.connect(_on_settings_button_pressed)
   back_button.pressed.connect(_on_back_button_pressed)
 
@@ -19,6 +21,9 @@ func _ready():
   master_slider.value = db_to_linear(AudioServer.get_bus_volume_db(0))
   music_slider.value = db_to_linear(AudioServer.get_bus_volume_db(1))
   env_slider.value = db_to_linear(AudioServer.get_bus_volume_db(2))
+
+func _on_start_button_pressed():
+  Game.ChangeToScene(Game.node_2d)
 
 func _on_settings_button_pressed():
   menu.hide()
