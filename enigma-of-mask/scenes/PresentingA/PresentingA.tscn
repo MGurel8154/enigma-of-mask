@@ -1,0 +1,8 @@
+[gd_scene format=3 uid="uid://c8poto1snpjlv"]
+
+[node name="PresentingA" type="Node2D" unique_id=1318930972]
+
+[node name="Label" type="Label" parent="." unique_id=1916490302]
+offset_right = 40.0
+offset_bottom = 23.0
+text = "Presenting A"
