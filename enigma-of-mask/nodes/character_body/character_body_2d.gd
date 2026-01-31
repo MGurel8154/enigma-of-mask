@@ -5,6 +5,7 @@ const JUMP_VELOCITY = -400.0
 const BOOST_VELOCITY = -800.0
 
 @onready var camera: Camera2D = get_node("Camera2D")
+@onready var animated_sprite: AnimatedSprite2D = get_node("AnimatedSprite2D")
 
 enum masks { GAS_MASK, BLACK_MASK, NO_MASK }
 var current_mask: masks = masks.NO_MASK
@@ -23,8 +24,16 @@ func _physics_process(delta: float) -> void:
     var direction := Input.get_axis("ui_left", "ui_right")
     if direction:
         velocity.x = direction * SPEED
+
+        animated_sprite.play("mask_down_run")
+        if velocity.x < 0:
+            animated_sprite.flip_h = true
+        if velocity.x > 0:
+            animated_sprite.flip_h = false
     else:
         velocity.x = move_toward(velocity.x, 0, SPEED)
+
+        animated_sprite.play("mask_down_idle")
 
     move_and_slide()
 

@@ -255,7 +255,7 @@ vertical_alignment = 1
 
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=1619488355]
 sprite_frames = SubResource("SpriteFrames_1f0ch")
-animation = &"mask_down_idle"
+animation = &"mask_down_run"
 autoplay = "mask_down_idle"
-offset = Vector2(27.965, -30.35)
+offset = Vector2(28.22, -30.35)
 script = ExtResource("9_csx42")
