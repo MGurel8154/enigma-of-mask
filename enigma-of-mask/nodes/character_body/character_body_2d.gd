@@ -4,6 +4,8 @@ const SPEED = 200.0
 const JUMP_VELOCITY = -400.0
 const BOOST_VELOCITY = -800.0
 
+@onready var camera: Camera2D = get_node("Camera2D")
+
 func _physics_process(delta: float) -> void:
     # Add the gravity.
     if not is_on_floor():
@@ -31,4 +33,5 @@ func death():
     Game.goto_scene("node_2d")
 
 func boost(force):
+    camera.shake_camera.emit()
     velocity = force

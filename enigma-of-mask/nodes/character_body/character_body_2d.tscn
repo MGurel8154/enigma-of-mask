@@ -1,6 +1,7 @@
 [gd_scene format=3 uid="uid://t5ffknvt7e24"]
 
 [ext_resource type="Script" uid="uid://d1y7gbmapi1fd" path="res://nodes/character_body/character_body_2d.gd" id="1_yuc7q"]
+[ext_resource type="Script" uid="uid://ctdbivohrhh1l" path="res://nodes/character_body/Camera.gd" id="2_jo0x4"]
 
 [sub_resource type="CapsuleShape2D" id="CapsuleShape2D_dwcx5"]
 radius = 10.137948
@@ -24,7 +25,9 @@ shape = SubResource("CapsuleShape2D_dwcx5")
 scale = Vector2(40, 37.073)
 mesh = SubResource("CapsuleMesh_17her")
 
-[node name="BoostTimer" type="Timer" parent="." unique_id=1571050459]
-process_callback = 0
-wait_time = 0.1
-one_shot = true
+[node name="Camera2D" type="Camera2D" parent="." unique_id=1578386863]
+zoom = Vector2(3, 3)
+position_smoothing_enabled = true
+script = ExtResource("2_jo0x4")
+random_strength = 7.0
+shake_fade = 10.0
