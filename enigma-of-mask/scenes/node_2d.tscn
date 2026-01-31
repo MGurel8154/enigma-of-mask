@@ -45,7 +45,7 @@ position = Vector2(485, 196.8)
 destination_scene_name = "presenting_a"
 
 [node name="BoostPipe" parent="." unique_id=417493818 instance=ExtResource("5_04qyp")]
-position = Vector2(610, 221)
+position = Vector2(609, 201)
 force = Vector2(20, -600)
 
 [node name="singular_guy" parent="." unique_id=1330003166 instance=ExtResource("5_j7wrs")]

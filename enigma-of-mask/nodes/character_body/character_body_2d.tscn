@@ -310,7 +310,7 @@ animations = [{
 }],
 "loop": true,
 "name": &"mask_down_run",
-"speed": 7.0
+"speed": 9.0
 }]
 
 [node name="CharacterBody2D" type="CharacterBody2D" unique_id=749380958]
@@ -355,7 +355,7 @@ vertical_alignment = 1
 
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=1619488355]
 sprite_frames = SubResource("SpriteFrames_1f0ch")
-animation = &"black_mask_hover_down"
+animation = &"mask_down_run"
 autoplay = "mask_down_idle"
 offset = Vector2(-1.54, -30.35)
 script = ExtResource("9_csx42")
