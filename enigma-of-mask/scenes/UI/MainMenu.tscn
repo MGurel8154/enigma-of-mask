@@ -1,51 +1,15 @@
-[gd_scene format=3 uid="uid://dltu35iqvehah"]
+[gd_scene format=3 uid="uid://cshylfpmue23e"]
 
-[sub_resource type="LabelSettings" id="LabelSettings_imccw"]
-font_size = 32
+[ext_resource type="Script" uid="uid://cdrxuivnxu2qb" path="res://scenes/UI/MainMenu.gd" id="1_3h7gc"]
+[ext_resource type="PackedScene" uid="uid://dltu35iqvehah" path="res://scenes/UI/Menu.tscn" id="1_58fj5"]
+[ext_resource type="PackedScene" uid="uid://dfr1gql3n68yf" path="res://scenes/UI/Settings.tscn" id="2_3h7gc"]
 
-[node name="MainMenu" type="Control" unique_id=1379676719]
-layout_mode = 3
-anchors_preset = 15
-anchor_right = 1.0
-anchor_bottom = 1.0
-grow_horizontal = 2
-grow_vertical = 2
+[node name="MainMenu" type="Node2D" unique_id=673380150]
+script = ExtResource("1_3h7gc")
 
-[node name="ColorRect" type="ColorRect" parent="." unique_id=776976407]
-layout_mode = 1
-anchors_preset = 15
-anchor_right = 1.0
-anchor_bottom = 1.0
-grow_horizontal = 2
-grow_vertical = 2
-color = Color(0.05770333, 0.19040054, 0.2954782, 1)
+[node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=1492323441]
 
-[node name="VBoxContainer" type="VBoxContainer" parent="." unique_id=1609704841]
-layout_mode = 1
-anchors_preset = 15
-anchor_right = 1.0
-anchor_bottom = 1.0
-grow_horizontal = 2
-grow_vertical = 2
-alignment = 1
+[node name="Settings" parent="CanvasLayer" unique_id=1242411927 instance=ExtResource("2_3h7gc")]
+visible = false
 
-[node name="Title" type="Label" parent="VBoxContainer" unique_id=1114417719]
-custom_minimum_size = Vector2(200, 100)
-layout_mode = 2
-size_flags_horizontal = 4
-size_flags_vertical = 1
-text = "Enigma of Mask"
-label_settings = SubResource("LabelSettings_imccw")
-horizontal_alignment = 1
-
-[node name="Start" type="Button" parent="VBoxContainer" unique_id=1101463636]
-custom_minimum_size = Vector2(200, 0)
-layout_mode = 2
-size_flags_horizontal = 4
-text = "Başla"
-
-[node name="Options" type="Button" parent="VBoxContainer" unique_id=300418999]
-custom_minimum_size = Vector2(200, 0)
-layout_mode = 2
-size_flags_horizontal = 4
-text = "Ayarlar"
+[node name="Menu" parent="CanvasLayer" unique_id=1379676719 instance=ExtResource("1_58fj5")]

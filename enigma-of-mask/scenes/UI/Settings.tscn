@@ -38,6 +38,21 @@ text = "Ayarlar"
 label_settings = SubResource("LabelSettings_3pmu4")
 horizontal_alignment = 1
 
+[node name="VBoxContainer3" type="VBoxContainer" parent="VBoxContainer" unique_id=1685783550]
+custom_minimum_size = Vector2(200, 60)
+layout_mode = 2
+size_flags_horizontal = 4
+
+[node name="Label" type="Label" parent="VBoxContainer/VBoxContainer3" unique_id=1407005716]
+layout_mode = 2
+text = "Genel"
+
+[node name="MasterSlider" type="HSlider" parent="VBoxContainer/VBoxContainer3" unique_id=202385564]
+unique_name_in_owner = true
+layout_mode = 2
+max_value = 1.0
+step = 0.05
+
 [node name="VBoxContainer" type="VBoxContainer" parent="VBoxContainer" unique_id=1803300918]
 custom_minimum_size = Vector2(200, 60)
 layout_mode = 2
@@ -48,7 +63,10 @@ layout_mode = 2
 text = "Müzik"
 
 [node name="MusicSlider" type="HSlider" parent="VBoxContainer/VBoxContainer" unique_id=73863532]
+unique_name_in_owner = true
 layout_mode = 2
+max_value = 1.0
+step = 0.05
 
 [node name="VBoxContainer2" type="VBoxContainer" parent="VBoxContainer" unique_id=1458945015]
 custom_minimum_size = Vector2(200, 60)
@@ -60,9 +78,13 @@ layout_mode = 2
 text = "Çevre"
 
 [node name="EnvSlider" type="HSlider" parent="VBoxContainer/VBoxContainer2" unique_id=102128325]
+unique_name_in_owner = true
 layout_mode = 2
+max_value = 1.0
+step = 0.05
 
-[node name="Button" type="Button" parent="VBoxContainer" unique_id=941598928]
+[node name="Back" type="Button" parent="VBoxContainer" unique_id=941598928]
+unique_name_in_owner = true
 custom_minimum_size = Vector2(200, 0)
 layout_mode = 2
 size_flags_horizontal = 4
