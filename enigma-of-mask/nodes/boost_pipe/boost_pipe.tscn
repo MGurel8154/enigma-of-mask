@@ -30,6 +30,9 @@ initial_velocity_max = 141.62999
 scale_curve = SubResource("CurveTexture_ptcm7")
 color_ramp = SubResource("GradientTexture1D_3li4s")
 
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_mv4wf"]
+size = Vector2(52, 19)
+
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_rd2kn"]
 size = Vector2(40, 35)
 
@@ -64,6 +67,13 @@ amount = 200
 lifetime = 0.5
 randomness = 0.76
 process_material = SubResource("ParticleProcessMaterial_y7an1")
+
+[node name="StaticBody2D" type="StaticBody2D" parent="." unique_id=356526310]
+collision_mask = 128
+
+[node name="CollisionShape2D2" type="CollisionShape2D" parent="StaticBody2D" unique_id=1265890211]
+position = Vector2(8, 9.5)
+shape = SubResource("RectangleShape2D_mv4wf")
 
 [node name="BoostArea" type="Area2D" parent="." unique_id=1570941830]
 collision_layer = 0

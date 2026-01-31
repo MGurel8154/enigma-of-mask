@@ -1,0 +1,16 @@
+[gd_scene format=3 uid="uid://b2nraph5vj8g3"]
+
+[ext_resource type="Texture2D" uid="uid://0wun2ukwmdu4" path="res://platformer item pack 1/dogramatahtasi.png" id="1_11psl"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_11psl"]
+size = Vector2(105, 20)
+
+[node name="Dogramatahtasi" type="Sprite2D" unique_id=1102712103]
+texture = ExtResource("1_11psl")
+
+[node name="StaticBody2D" type="StaticBody2D" parent="." unique_id=1011214066]
+collision_mask = 128
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="StaticBody2D" unique_id=1868945929]
+position = Vector2(-14.5, 3)
+shape = SubResource("RectangleShape2D_11psl")

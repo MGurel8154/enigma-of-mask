@@ -1,0 +1,125 @@
+[gd_scene format=3 uid="uid://bkr6lf1mg767a"]
+
+[ext_resource type="Script" uid="uid://dbiu46ad1h1pw" path="res://scenes/death_space.gd" id="1_lr8qw"]
+[ext_resource type="PackedScene" uid="uid://c4uret1vcw8sh" path="res://nodes/boost_pipe/boost_pipe.tscn" id="2_613ey"]
+[ext_resource type="PackedScene" uid="uid://dpikbiksjp140" path="res://scenes/UI/HUD/Hud.tscn" id="3_ab7co"]
+[ext_resource type="Texture2D" uid="uid://chbhvbm3gp8ek" path="res://platformer item pack 1/Guitar.png" id="4_v2pt3"]
+[ext_resource type="PackedScene" uid="uid://b2nraph5vj8g3" path="res://nodes/dograma/dogramatahtasi.tscn" id="5_wyho4"]
+[ext_resource type="PackedScene" uid="uid://bjh60874ikjp2" path="res://nodes/door/door.tscn" id="6_25g1t"]
+[ext_resource type="PackedScene" uid="uid://t5ffknvt7e24" path="res://nodes/character_body/character_body_2d.tscn" id="7_glhv4"]
+[ext_resource type="Shader" uid="uid://bkqp30vowwktk" path="res://shaders/crt_vhs.gdshader" id="8_0rm4a"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_csm83"]
+size = Vector2(5983, 163)
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_rddvt"]
+shader = ExtResource("8_0rm4a")
+shader_parameter/brightness = 1.02
+shader_parameter/contrast = 1.08
+shader_parameter/saturation = 1.1
+shader_parameter/gamma = 1.05
+shader_parameter/curvature = 0.10000000475
+shader_parameter/corner_soften = 0.06
+shader_parameter/vignette = 0.38
+shader_parameter/scanline_strength = 0.95
+shader_parameter/scanline_density = 1.15
+shader_parameter/interlace_strength = 0.2
+shader_parameter/mask_strength = 0.22
+shader_parameter/mask_scale = 1.0
+shader_parameter/chroma_offset_px = 1.6
+shader_parameter/luma_smear_px = 2.2
+shader_parameter/jitter_px = 1.8
+shader_parameter/wobble_px = 1.5
+shader_parameter/tape_noise = 0.22
+shader_parameter/tape_lines = 0.35
+shader_parameter/roll_speed = 0.1
+shader_parameter/roll_strength = 0.15
+shader_parameter/glow_strength = 0.25
+shader_parameter/glow_threshold = 0.5050000239875
+
+[node name="DreamALevel1" type="Node2D" unique_id=455312894]
+
+[node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=378238363]
+layer = -23
+
+[node name="ColorRect" type="ColorRect" parent="CanvasLayer" unique_id=310762015]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0, 0, 0, 1)
+metadata/_edit_use_anchors_ = true
+
+[node name="Ground" type="StaticBody2D" parent="." unique_id=1566421379]
+collision_mask = 128
+
+[node name="CollisionPolygon2D" type="CollisionPolygon2D" parent="Ground" unique_id=956428488]
+position = Vector2(-49.43, 0)
+polygon = PackedVector2Array(845, 293, 846, 286, 851, 280, 862, 272, 887, 267, 897, 265, 901, 254, 922, 238, 937, 241, 946, 244, 949, 248, 1013, 200, 1019, 207, 953, 255, 850, 327, 847, 318, 845, 299)
+
+[node name="Death" type="Area2D" parent="." unique_id=1819142236]
+collision_layer = 0
+collision_mask = 128
+script = ExtResource("1_lr8qw")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Death" unique_id=1571924426]
+position = Vector2(1021.5, 982.5)
+shape = SubResource("RectangleShape2D_csm83")
+
+[node name="BoostPipe" parent="." unique_id=417493818 instance=ExtResource("2_613ey")]
+position = Vector2(687, 419)
+force = Vector2(50, -600)
+
+[node name="BoostPipe2" parent="." unique_id=408534708 instance=ExtResource("2_613ey")]
+position = Vector2(1157, 182)
+
+[node name="BoostPipe3" parent="." unique_id=1389272019 instance=ExtResource("2_613ey")]
+position = Vector2(755, -117)
+rotation = 3.1415927
+force = Vector2(0, 1000)
+
+[node name="Hud" parent="." unique_id=409540075 instance=ExtResource("3_ab7co")]
+
+[node name="Guitar" type="Sprite2D" parent="." unique_id=1854328226]
+position = Vector2(891.765, 261)
+rotation = -0.6459881
+scale = Vector2(1.6918951, 1.6918951)
+texture = ExtResource("4_v2pt3")
+
+[node name="Dogramatahtasi3" parent="." unique_id=1102712103 instance=ExtResource("5_wyho4")]
+position = Vector2(1090, 188)
+
+[node name="Dogramatahtasi5" parent="." unique_id=268155910 instance=ExtResource("5_wyho4")]
+position = Vector2(1096, -26)
+
+[node name="Dogramatahtasi" parent="." unique_id=178409008 instance=ExtResource("5_wyho4")]
+position = Vector2(966, -27)
+
+[node name="Dogramatahtasi7" parent="." unique_id=1428342774 instance=ExtResource("5_wyho4")]
+position = Vector2(838, -28)
+
+[node name="Dogramatahtasi8" parent="." unique_id=1110612850 instance=ExtResource("5_wyho4")]
+position = Vector2(685, -27)
+
+[node name="Dogramatahtasi4" parent="." unique_id=923643031 instance=ExtResource("5_wyho4")]
+position = Vector2(562, 421)
+
+[node name="Door" parent="." unique_id=43146195 instance=ExtResource("6_25g1t")]
+position = Vector2(639, -56)
+destination_position = Vector2(755, 0)
+
+[node name="Character" parent="." unique_id=749380958 instance=ExtResource("7_glhv4")]
+position = Vector2(540, 377)
+
+[node name="shader" type="CanvasLayer" parent="." unique_id=822162353]
+
+[node name="ColorRect" type="ColorRect" parent="shader" unique_id=1333118425]
+material = SubResource("ShaderMaterial_rddvt")
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[connection signal="body_entered" from="Death" to="Death" method="_on_body_entered"]

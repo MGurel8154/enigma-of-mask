@@ -2,7 +2,7 @@ extends StaticBody2D
 
 var player_in_range = false
 
-@export var destination_scene_name: String
+@export var destination_scene_name: String = ""
 @onready var sprite = $MeshInstance2D
 @onready var label = $Label
 

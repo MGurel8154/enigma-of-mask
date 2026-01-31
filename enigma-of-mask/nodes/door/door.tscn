@@ -1,6 +1,29 @@
 [gd_scene format=3 uid="uid://bjh60874ikjp2"]
 
-[ext_resource type="Script" uid="uid://dwxv1y6judaix" path="res://nodes/door/door.gd" id="1_nmmve"]
+[ext_resource type="Script" uid="uid://bya8hoi4fmnuq" path="res://nodes/door/door.gd" id="1_nmmve"]
+[ext_resource type="Texture2D" uid="uid://dfw8v3ik70mbw" path="res://platformer item pack 1/door.png" id="2_qiwvu"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_fmeup"]
+atlas = ExtResource("2_qiwvu")
+region = Rect2(0, 0, 128, 128)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_uxvtf"]
+atlas = ExtResource("2_qiwvu")
+region = Rect2(128, 0, 128, 128)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_sylkn"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_fmeup")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_uxvtf")
+}],
+"loop": true,
+"name": &"default",
+"speed": 5.0
+}]
 
 [sub_resource type="BoxMesh" id="BoxMesh_43sdd"]
 
@@ -13,7 +36,12 @@ font_size = 14
 [node name="Door" type="StaticBody2D" unique_id=43146195]
 script = ExtResource("1_nmmve")
 
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=1159172616]
+position = Vector2(2, 4)
+sprite_frames = SubResource("SpriteFrames_sylkn")
+
 [node name="MeshInstance2D" type="MeshInstance2D" parent="." unique_id=414462495]
+visible = false
 modulate = Color(0.65945375, 0.41928014, 0.18520984, 1)
 scale = Vector2(25, -49.999992)
 mesh = SubResource("BoxMesh_43sdd")
