@@ -5,6 +5,8 @@
 [ext_resource type="Script" uid="uid://bxup4jpls6co2" path="res://scenes/PresentingA/animated_sprite_2d.gd" id="2_b2l01"]
 [ext_resource type="Shader" uid="uid://bkqp30vowwktk" path="res://shaders/crt_vhs.gdshader" id="3_lpxyx"]
 [ext_resource type="PackedScene" uid="uid://t5ffknvt7e24" path="res://nodes/character_body/character_body_2d.tscn" id="4_b2l01"]
+[ext_resource type="AudioStream" uid="uid://b70l7pspafjo7" path="res://music/dream1.mp3" id="6_51nnb"]
+[ext_resource type="AudioStream" uid="uid://cn087g8bny08f" path="res://fx/boo.mp3" id="7_ynpp1"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_b2l01"]
 atlas = ExtResource("1_gongc")
@@ -69,7 +71,8 @@ shader_parameter/glow_threshold = 0.5050000239875
 
 [node name="DreamA" type="Node2D" unique_id=1942246916]
 script = ExtResource("1_51nnb")
-first_phase_time = 10
+camera_focus_time = 4
+first_phase_time = 25
 
 [node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=994219300]
 layer = -10
@@ -121,3 +124,14 @@ anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 metadata/_edit_use_anchors_ = true
+
+[node name="MusicPlayer" type="AudioStreamPlayer" parent="." unique_id=1162461004]
+stream = ExtResource("6_51nnb")
+autoplay = true
+bus = &"Music"
+
+[node name="BooPlayer" type="AudioStreamPlayer" parent="." unique_id=2073778269]
+stream = ExtResource("7_ynpp1")
+pitch_scale = 0.59
+bus = &"FX"
+parameters/looping = true

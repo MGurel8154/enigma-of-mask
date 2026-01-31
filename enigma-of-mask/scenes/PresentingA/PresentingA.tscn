@@ -5,6 +5,7 @@
 [ext_resource type="Script" uid="uid://bxup4jpls6co2" path="res://scenes/PresentingA/animated_sprite_2d.gd" id="2_e3h2u"]
 [ext_resource type="FontFile" uid="uid://c44h6kmjvxdu2" path="res://GenEiAntiquePv6-M.ttf" id="3_44sn5"]
 [ext_resource type="Shader" uid="uid://bkqp30vowwktk" path="res://shaders/crt_vhs.gdshader" id="3_fa6x3"]
+[ext_resource type="AudioStream" uid="uid://c43xjrfhfu60" path="res://fx/knife.wav" id="6_mw7tt"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_fa6x3"]
 atlas = ExtResource("1_clli6")
@@ -109,3 +110,6 @@ anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
+
+[node name="KnifeSound" type="AudioStreamPlayer" parent="." unique_id=1508143973]
+stream = ExtResource("6_mw7tt")
