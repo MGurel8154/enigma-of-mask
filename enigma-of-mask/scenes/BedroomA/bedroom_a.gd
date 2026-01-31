@@ -12,3 +12,5 @@ func _animation_ended():
 func _on_frame(frame):
     if frame == 1:
         door_sound.play()
+    if frame == 3:
+        $CanvasLayer2/AnimationPlayer.play("fade_out")
