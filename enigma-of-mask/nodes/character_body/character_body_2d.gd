@@ -17,6 +17,8 @@ var mask_names = {
     masks.NO_MASK: "mask_down",
 }
 
+signal mask_changed(current_mask)
+
 func _physics_process(delta: float) -> void:
     if velocity.y > 0:
         animated_sprite.play(mask_names[current_mask] + "_hover_down")
@@ -74,6 +76,8 @@ func change_to_mask(mask: masks):
     if mask == masks.BLACK_MASK:
         $MaskeLabel.text = "Siyah maske"
     current_mask = mask
+
+    mask_changed.emit(current_mask)
 
 func bounce():
     velocity.y = JUMP_VELOCITY

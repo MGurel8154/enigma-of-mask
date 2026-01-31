@@ -5,6 +5,7 @@
 [ext_resource type="Script" uid="uid://bxup4jpls6co2" path="res://scenes/PresentingA/animated_sprite_2d.gd" id="2_b2l01"]
 [ext_resource type="Shader" uid="uid://bkqp30vowwktk" path="res://shaders/crt_vhs.gdshader" id="3_lpxyx"]
 [ext_resource type="PackedScene" uid="uid://t5ffknvt7e24" path="res://nodes/character_body/character_body_2d.tscn" id="4_b2l01"]
+[ext_resource type="Texture2D" uid="uid://73odbiron2xi" path="res://1 2 3/Maskedmanisfdup.png" id="4_py7nu"]
 [ext_resource type="AudioStream" uid="uid://b70l7pspafjo7" path="res://music/dream1.mp3" id="6_51nnb"]
 [ext_resource type="AudioStream" uid="uid://cn087g8bny08f" path="res://fx/boo.mp3" id="7_ynpp1"]
 
@@ -44,6 +45,21 @@ animations = [{
 "speed": 5.0
 }]
 
+[sub_resource type="AtlasTexture" id="AtlasTexture_fsmxy"]
+atlas = ExtResource("4_py7nu")
+region = Rect2(0, 0, 128, 128)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_f7q2a"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_fsmxy")
+}],
+"loop": true,
+"name": &"default",
+"speed": 5.0
+}]
+
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_ynpp1"]
 shader = ExtResource("3_lpxyx")
 shader_parameter/brightness = 1.02
@@ -59,20 +75,22 @@ shader_parameter/interlace_strength = 0.2
 shader_parameter/mask_strength = 0.22
 shader_parameter/mask_scale = 0.5
 shader_parameter/chroma_offset_px = 6.0
-shader_parameter/luma_smear_px = 5.2530002495175
-shader_parameter/jitter_px = 3.16800015048
-shader_parameter/wobble_px = 1.5
-shader_parameter/tape_noise = 0.22
-shader_parameter/tape_lines = 0.35
+shader_parameter/luma_smear_px = 2.06000009785
+shader_parameter/jitter_px = 3.62400017214
+shader_parameter/wobble_px = 0.666000031635
+shader_parameter/tape_noise = 0.374000017765
+shader_parameter/tape_lines = 0.3190000151525
 shader_parameter/roll_speed = 0.1
 shader_parameter/roll_strength = 0.15
-shader_parameter/glow_strength = 0.25
+shader_parameter/glow_strength = 1.1670000554325
 shader_parameter/glow_threshold = 0.5050000239875
+
+[sub_resource type="LabelSettings" id="LabelSettings_py7nu"]
+font_size = 44
 
 [node name="DreamA" type="Node2D" unique_id=1942246916]
 script = ExtResource("1_51nnb")
-camera_focus_time = 4
-first_phase_time = 25
+first_phase_time = 4
 
 [node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=994219300]
 layer = -10
@@ -101,6 +119,19 @@ frame_durations = Dictionary[int, float]({
 3: 1.0
 })
 
+[node name="AnimatedSprite2D2" type="AnimatedSprite2D" parent="." unique_id=1106762068]
+visible = false
+position = Vector2(960, 540)
+scale = Vector2(7, 7)
+sprite_frames = SubResource("SpriteFrames_f7q2a")
+speed_scale = 0.1
+script = ExtResource("2_b2l01")
+frame_count = 4
+loop_count = 50
+frame_durations = Dictionary[int, float]({
+0: 50.0
+})
+
 [node name="Character" parent="." unique_id=749380958 instance=ExtResource("4_b2l01")]
 position = Vector2(565, 455.00003)
 
@@ -115,7 +146,6 @@ build_mode = 1
 polygon = PackedVector2Array(-2.3071404, 448.90375, 1.3541908, 497.58008, 5.2663, 549.86206, 9.880581, 564.28467, 19.510384, 575.1016, 32.29997, 560.679, 41.779305, 450.7066, 41.779305, 450.7066, 42.631943, 436.284, 42.631943, -248.79005, -2.4576073, -241.57875)
 
 [node name="shader" type="CanvasLayer" parent="." unique_id=982409716]
-visible = false
 
 [node name="ColorRect" type="ColorRect" parent="shader" unique_id=249527099]
 material = SubResource("ShaderMaterial_ynpp1")
@@ -136,3 +166,14 @@ stream = ExtResource("7_ynpp1")
 pitch_scale = 0.59
 bus = &"FX"
 parameters/looping = true
+
+[node name="MaskLabel" type="Label" parent="." unique_id=667523817]
+visible = false
+offset_left = 887.0
+offset_top = 444.0
+offset_right = 1219.0
+offset_bottom = 505.0
+text = "PRESS 3"
+label_settings = SubResource("LabelSettings_py7nu")
+horizontal_alignment = 1
+vertical_alignment = 1

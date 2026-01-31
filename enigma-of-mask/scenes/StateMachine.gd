@@ -5,6 +5,7 @@ var game_flow = [
     "presenting_a",
     "bedroom_a",
     "dream_a",
+    "test",
     "presenting_b",
     "bedroom_b",
     "dream_b",

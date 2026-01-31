@@ -1,13 +1,14 @@
 extends Node2D
 
 @onready var character_camera: Camera2D = get_node("Character/Camera2D")
-@onready var audio_stream_player: AudioStreamPlayer = get_node("MusicPlayer")
-@onready var boo_stream_player: AudioStreamPlayer = get_node("BooPlayer")
 
 @export var camera_focus_time = 2
 @export var first_phase_time = 5
 
+var on_phase_2 = false
+
 func _ready():
+    $Character.mask_changed.connect(_on_character_mask_changed)
     var hold_zoom = Vector2(character_camera.zoom.x, character_camera.zoom.y)
     character_camera.zoom = Vector2.ONE
     character_camera.top_level = true
@@ -21,6 +22,18 @@ func _ready():
     get_phase2()
     
 func get_phase2():
+    on_phase_2 = true
+    character_camera.random_strength = 5
     character_camera.shake_camera.emit(true)
-    audio_stream_player.pitch_scale = 0.5
-    boo_stream_player.play()
+    $MusicPlayer.pitch_scale = 0.5
+    $BooPlayer.play()
+    character_camera.zoom = Vector2.ONE * 4
+    character_camera.position.y -= 100
+    $AnimatedSprite2D.hide()
+    $AnimatedSprite2D2.show()
+    $MaskLabel.show()
+    $Character.change_to_mask($Character.masks.GAS_MASK)
+
+func _on_character_mask_changed(current_mask):
+    if current_mask == $Character.masks.NO_MASK:
+        SceneManager.goto_scene(StateMachine.next_scene_name()) 
