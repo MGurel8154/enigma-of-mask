@@ -4,7 +4,8 @@
 [ext_resource type="PackedScene" uid="uid://c5qvs1giwbjcn" path="res://nodes/spider/Spider.tscn" id="2_4vge2"]
 [ext_resource type="PackedScene" uid="uid://bjh60874ikjp2" path="res://nodes/door/door.tscn" id="3_04qyp"]
 [ext_resource type="PackedScene" uid="uid://c4uret1vcw8sh" path="res://nodes/boost_pipe/boost_pipe.tscn" id="5_04qyp"]
-[ext_resource type="PackedScene" uid="uid://bfmeemoalk467" path="res://nodes/talking_guy/singular_guy.tscn" id="5_j7wrs"]
+[ext_resource type="PackedScene" uid="uid://bfmeemoalk467" path="res://nodes/talking_guy/singular/singular_guy.tscn" id="5_j7wrs"]
+[ext_resource type="PackedScene" uid="uid://ciosiybhxt41k" path="res://nodes/talking_guy/crowded/crowded_guys.tscn" id="6_j7wrs"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_17her"]
 size = Vector2(54, 22)
@@ -14,7 +15,7 @@ size = Vector2(54, 22)
 [node name="Node2D" type="Node2D" unique_id=75975413]
 
 [node name="Character" parent="." unique_id=1961648098 instance=ExtResource("1_rnjyy")]
-position = Vector2(53.000004, 192)
+position = Vector2(969, 192.00002)
 
 [node name="Ground" type="StaticBody2D" parent="." unique_id=455342571]
 position = Vector2(559, 228.00002)
@@ -30,13 +31,13 @@ scale = Vector2(54.5, 22.499998)
 mesh = SubResource("BoxMesh_papbn")
 
 [node name="Spider" parent="." unique_id=1138655537 instance=ExtResource("2_4vge2")]
-position = Vector2(230, 208)
+position = Vector2(230, 262)
 
 [node name="Spider2" parent="." unique_id=1181194769 instance=ExtResource("2_4vge2")]
-position = Vector2(270, 208)
+position = Vector2(270, 262)
 
 [node name="Spider3" parent="." unique_id=582341747 instance=ExtResource("2_4vge2")]
-position = Vector2(310, 208)
+position = Vector2(310, 262)
 
 [node name="Door" parent="." unique_id=43146195 instance=ExtResource("3_04qyp")]
 z_index = -1
@@ -44,9 +45,13 @@ position = Vector2(485, 196.8)
 destination_scene_name = "presenting_a"
 
 [node name="BoostPipe" parent="." unique_id=417493818 instance=ExtResource("5_04qyp")]
-position = Vector2(678, 221)
+position = Vector2(610, 221)
 force = Vector2(20, -600)
 
 [node name="singular_guy" parent="." unique_id=1330003166 instance=ExtResource("5_j7wrs")]
-position = Vector2(126.000015, 198)
+position = Vector2(198, 198)
 scale = Vector2(0.26252693, 0.35034692)
+
+[node name="CrowdedGuys" parent="." unique_id=728476876 instance=ExtResource("6_j7wrs")]
+position = Vector2(1070, 188)
+scale = Vector2(0.36, 0.36)

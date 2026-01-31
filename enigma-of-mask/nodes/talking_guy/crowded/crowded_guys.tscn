@@ -1,0 +1,42 @@
+[gd_scene format=3 uid="uid://ciosiybhxt41k"]
+
+[ext_resource type="Script" uid="uid://cd3wx57bs8qkm" path="res://nodes/talking_guy/crowded/crowded_guys.gd" id="1_7o600"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_lo7vg"]
+size = Vector2(176.75015, 183.65225)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_7o600"]
+size = Vector2(70, 184)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_arbsk"]
+size = Vector2(51, 184)
+
+[node name="CrowdedGuys" type="Node2D" unique_id=728476876]
+script = ExtResource("1_7o600")
+
+[node name="enterance" type="Area2D" parent="." unique_id=833549384]
+collision_mask = 128
+
+[node name="enterancecol" type="CollisionShape2D" parent="enterance" unique_id=755379643]
+scale = Vector2(0.9785847, 1.0037894)
+shape = SubResource("RectangleShape2D_lo7vg")
+
+[node name="phase1" type="Area2D" parent="." unique_id=524381502]
+collision_mask = 128
+
+[node name="phase1col" type="CollisionShape2D" parent="phase1" unique_id=315765635]
+shape = SubResource("RectangleShape2D_7o600")
+
+[node name="phase2" type="Area2D" parent="." unique_id=1891385070]
+collision_mask = 128
+
+[node name="phase2col" type="CollisionShape2D" parent="phase2" unique_id=136239974]
+position = Vector2(60.5, 0)
+shape = SubResource("RectangleShape2D_arbsk")
+
+[connection signal="body_entered" from="enterance" to="." method="_on_enterance_body_entered"]
+[connection signal="body_exited" from="enterance" to="." method="_on_enterance_body_exited"]
+[connection signal="body_entered" from="phase1" to="." method="_on_phase_1_body_entered"]
+[connection signal="body_exited" from="phase1" to="." method="_on_phase_1_body_exited"]
+[connection signal="body_entered" from="phase2" to="." method="_on_phase_2_body_entered"]
+[connection signal="body_exited" from="phase2" to="." method="_on_phase_2_body_exited"]
