@@ -90,7 +90,8 @@ font_size = 44
 
 [node name="DreamA" type="Node2D" unique_id=1942246916]
 script = ExtResource("1_51nnb")
-first_phase_time = 4
+camera_focus_time = 4
+first_phase_time = 15
 
 [node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=994219300]
 layer = -10
