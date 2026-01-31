@@ -225,7 +225,6 @@ scale = Vector2(1.8741465, 1.8741465)
 shape = SubResource("CapsuleShape2D_dwcx5")
 
 [node name="MeshInstance2D" type="MeshInstance2D" parent="." unique_id=621287231]
-visible = false
 scale = Vector2(40, 37.073)
 mesh = SubResource("CapsuleMesh_17her")
 
@@ -254,6 +253,7 @@ horizontal_alignment = 1
 vertical_alignment = 1
 
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=1619488355]
+visible = false
 sprite_frames = SubResource("SpriteFrames_1f0ch")
 animation = &"mask_down_run"
 autoplay = "mask_down_idle"
