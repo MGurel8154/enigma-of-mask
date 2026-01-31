@@ -6,6 +6,9 @@
 [ext_resource type="PackedScene" uid="uid://c4uret1vcw8sh" path="res://nodes/boost_pipe/boost_pipe.tscn" id="5_04qyp"]
 [ext_resource type="PackedScene" uid="uid://bfmeemoalk467" path="res://nodes/talking_guy/singular/singular_guy.tscn" id="5_j7wrs"]
 [ext_resource type="PackedScene" uid="uid://ciosiybhxt41k" path="res://nodes/talking_guy/crowded/crowded_guys.tscn" id="6_j7wrs"]
+[ext_resource type="PackedScene" uid="uid://c45icbahdwmi6" path="res://nodes/satır/Satir.tscn" id="7_fws66"]
+[ext_resource type="PackedScene" uid="uid://jj6nw55m7kk2" path="res://nodes/guard/guard.tscn" id="8_hh0fu"]
+[ext_resource type="PackedScene" uid="uid://dpikbiksjp140" path="res://scenes/UI/HUD/Hud.tscn" id="9_dubn7"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_17her"]
 size = Vector2(54, 22)
@@ -13,9 +16,6 @@ size = Vector2(54, 22)
 [sub_resource type="BoxMesh" id="BoxMesh_papbn"]
 
 [node name="Node2D" type="Node2D" unique_id=75975413]
-
-[node name="Character" parent="." unique_id=1961648098 instance=ExtResource("1_rnjyy")]
-position = Vector2(969, 192.00002)
 
 [node name="Ground" type="StaticBody2D" parent="." unique_id=455342571]
 position = Vector2(559, 228.00002)
@@ -45,7 +45,7 @@ position = Vector2(485, 196.8)
 destination_scene_name = "presenting_a"
 
 [node name="BoostPipe" parent="." unique_id=417493818 instance=ExtResource("5_04qyp")]
-position = Vector2(609, 201)
+position = Vector2(547, 201)
 force = Vector2(20, -600)
 
 [node name="singular_guy" parent="." unique_id=1330003166 instance=ExtResource("5_j7wrs")]
@@ -53,5 +53,27 @@ position = Vector2(198, 198)
 scale = Vector2(0.26252693, 0.35034692)
 
 [node name="CrowdedGuys" parent="." unique_id=728476876 instance=ExtResource("6_j7wrs")]
-position = Vector2(1070, 188)
-scale = Vector2(0.36, 0.36)
+position = Vector2(1070.0001, 199.00002)
+scale = Vector2(0.390468, 2.9773748)
+
+[node name="Satir" parent="." unique_id=367886072 instance=ExtResource("7_fws66")]
+position = Vector2(744, 44)
+scale = Vector2(0.48554087, 0.48554087)
+
+[node name="Satir2" parent="." unique_id=1940836166 instance=ExtResource("7_fws66")]
+position = Vector2(634, 43)
+scale = Vector2(0.48554087, 0.48554087)
+
+[node name="Satir3" parent="." unique_id=644809017 instance=ExtResource("7_fws66")]
+position = Vector2(834, 47)
+scale = Vector2(0.48554087, 0.48554087)
+
+[node name="Guard" parent="." unique_id=1140256150 instance=ExtResource("8_hh0fu")]
+position = Vector2(71, 187)
+force = Vector2(100, -300)
+
+[node name="Hud" parent="." unique_id=409540075 instance=ExtResource("9_dubn7")]
+
+[node name="Character" parent="." unique_id=1961648098 instance=ExtResource("1_rnjyy")]
+position = Vector2(969, 192.00002)
+cam_zoom = 5

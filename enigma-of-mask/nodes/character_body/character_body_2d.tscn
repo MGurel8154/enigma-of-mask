@@ -12,6 +12,7 @@
 [ext_resource type="Texture2D" uid="uid://dv4dgtmg6enrq" path="res://Karakter/NPCA/NPCA_MaskDownRun.png" id="5_b0jr1"]
 [ext_resource type="Texture2D" uid="uid://dx8uofb4iddsx" path="res://Karakter/NPCA/NPCA_MaskDownHover.png" id="6_csx42"]
 [ext_resource type="Script" uid="uid://dr6ffp8v7gpuq" path="res://nodes/character_body/animated_sprite_2d.gd" id="9_csx42"]
+[ext_resource type="Shader" uid="uid://7pmiffour61r" path="res://nodes/character_body/vignette.gdshader" id="13_j0w2u"]
 
 [sub_resource type="CapsuleShape2D" id="CapsuleShape2D_dwcx5"]
 radius = 10.137948
@@ -313,6 +314,11 @@ animations = [{
 "speed": 9.0
 }]
 
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_6ma1m"]
+shader = ExtResource("13_j0w2u")
+shader_parameter/outerRadius = 0.5830000276925
+shader_parameter/MainAlpha = 0.4870000231325
+
 [node name="CharacterBody2D" type="CharacterBody2D" unique_id=749380958]
 scale = Vector2(0.52000123, 0.60000026)
 collision_layer = 128
@@ -330,28 +336,12 @@ scale = Vector2(40, 37.073)
 mesh = SubResource("CapsuleMesh_17her")
 
 [node name="Camera2D" type="Camera2D" parent="." unique_id=1578386863]
+position = Vector2(0, -30)
 zoom = Vector2(2, 2)
 position_smoothing_enabled = true
 script = ExtResource("2_jo0x4")
 random_strength = 7.0
 shake_fade = 10.0
-
-[node name="MaskeLabel" type="Label" parent="." unique_id=1476597563]
-anchors_preset = 8
-anchor_left = 0.5
-anchor_top = 0.5
-anchor_right = 0.5
-anchor_bottom = 0.5
-offset_left = -35.5
-offset_top = -60.0
-offset_right = 35.5
-offset_bottom = -37.0
-grow_horizontal = 2
-grow_vertical = 2
-size_flags_horizontal = 4
-text = "Maskesiz"
-horizontal_alignment = 1
-vertical_alignment = 1
 
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=1619488355]
 sprite_frames = SubResource("SpriteFrames_1f0ch")
@@ -359,3 +349,20 @@ animation = &"mask_down_run"
 autoplay = "mask_down_idle"
 offset = Vector2(-1.54, -30.35)
 script = ExtResource("9_csx42")
+
+[node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=1796925530]
+
+[node name="Vignette" type="ColorRect" parent="CanvasLayer" unique_id=717432233]
+visible = false
+material = SubResource("ShaderMaterial_6ma1m")
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+size_flags_horizontal = 4
+size_flags_vertical = 4
+
+[node name="MaskTimeout" type="Timer" parent="." unique_id=1844980720]
+wait_time = 2.0
+one_shot = true

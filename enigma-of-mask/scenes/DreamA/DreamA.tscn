@@ -88,6 +88,9 @@ shader_parameter/glow_threshold = 0.5050000239875
 [sub_resource type="LabelSettings" id="LabelSettings_py7nu"]
 font_size = 44
 
+[sub_resource type="LabelSettings" id="LabelSettings_fsmxy"]
+font_size = 24
+
 [node name="DreamA" type="Node2D" unique_id=1942246916]
 script = ExtResource("1_51nnb")
 camera_focus_time = 4
@@ -176,5 +179,16 @@ offset_right = 1219.0
 offset_bottom = 505.0
 text = "PRESS 3"
 label_settings = SubResource("LabelSettings_py7nu")
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="MaskLabel2" type="Label" parent="." unique_id=12381640]
+visible = false
+offset_left = 887.0
+offset_top = 444.0
+offset_right = 1219.0
+offset_bottom = 577.63
+text = "to unequip mask"
+label_settings = SubResource("LabelSettings_fsmxy")
 horizontal_alignment = 1
 vertical_alignment = 1

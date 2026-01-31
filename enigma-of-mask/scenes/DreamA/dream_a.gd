@@ -8,7 +8,7 @@ extends Node2D
 var on_phase_2 = false
 
 func _ready():
-    $Character.mask_changed.connect(_on_character_mask_changed)
+    StateMachine.on_mask_changed.connect(_on_character_mask_changed)
     var hold_zoom = Vector2(character_camera.zoom.x, character_camera.zoom.y)
     character_camera.zoom = Vector2.ONE
     character_camera.top_level = true
@@ -32,8 +32,9 @@ func get_phase2():
     $AnimatedSprite2D.hide()
     $AnimatedSprite2D2.show()
     $MaskLabel.show()
+    $MaskLabel2.show()
     $Character.change_to_mask($Character.masks.GAS_MASK)
 
 func _on_character_mask_changed(current_mask):
-    if current_mask == $Character.masks.NO_MASK:
+    if current_mask == "mask_down" and on_phase_2:
         SceneManager.goto_scene(StateMachine.next_scene_name()) 

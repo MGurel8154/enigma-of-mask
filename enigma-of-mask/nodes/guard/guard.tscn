@@ -1,0 +1,26 @@
+[gd_scene format=3 uid="uid://jj6nw55m7kk2"]
+
+[ext_resource type="Texture2D" uid="uid://cglysfghk3lu" path="res://platformer item pack 1/guard.png" id="1_8k38m"]
+[ext_resource type="Script" uid="uid://bn1utcsduoo7f" path="res://nodes/guard/guard.gd" id="1_voxxy"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_8k38m"]
+size = Vector2(41, 53)
+
+[node name="Guard" type="Node2D" unique_id=1140256150]
+script = ExtResource("1_voxxy")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=702246277]
+texture = ExtResource("1_8k38m")
+
+[node name="Area2D" type="Area2D" parent="." unique_id=1452722211]
+collision_layer = 0
+collision_mask = 128
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D" unique_id=1740603636]
+position = Vector2(-11.5, 8.5)
+shape = SubResource("RectangleShape2D_8k38m")
+
+[node name="ThrowTimer" type="Timer" parent="." unique_id=873543641]
+autostart = true
+
+[connection signal="timeout" from="ThrowTimer" to="." method="_on_throw_timer_timeout"]

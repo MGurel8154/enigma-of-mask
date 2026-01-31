@@ -1,7 +1,7 @@
 extends Node
 
 var scene_dictionary = {
-    "main_menu": "res://scenes/UI/MainMenu.tscn", 
+    "main_menu": "res://scenes/UI/MainMenu/MainMenu.tscn", 
     "presenting_a": "res://scenes/PresentingA/PresentingA.tscn", 
     "bedroom_a": "res://scenes/BedroomA/BedroomA.tscn",
     "dream_a": "res://scenes/DreamA/DreamA.tscn",

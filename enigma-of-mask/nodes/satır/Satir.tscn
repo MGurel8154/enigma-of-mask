@@ -1,0 +1,51 @@
+[gd_scene format=3 uid="uid://c45icbahdwmi6"]
+
+[ext_resource type="Script" uid="uid://bry1rirvxub3x" path="res://nodes/satır/satir.gd" id="1_tj0fb"]
+
+[sub_resource type="CompressedTexture2D" id="CompressedTexture2D_0d45y"]
+load_path = "res://.godot/imported/satir.png-96e4866b264c371bc57f0ff9adbc6175.ctex"
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_tj0fb"]
+size = Vector2(131, 58)
+
+[sub_resource type="Animation" id="Animation_tj0fb"]
+resource_name = "cycle"
+length = 0.6
+loop_mode = 1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:rotation")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.6),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [0.0, -6.283185307179586]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_hvh0g"]
+_data = {
+&"cycle": SubResource("Animation_tj0fb")
+}
+
+[node name="Satir" type="Node2D" unique_id=367886072]
+script = ExtResource("1_tj0fb")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=173811075]
+texture = SubResource("CompressedTexture2D_0d45y")
+centered = false
+offset = Vector2(-60, -85)
+
+[node name="Area2D" type="Area2D" parent="." unique_id=1740549030]
+collision_mask = 128
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D" unique_id=74474214]
+position = Vector2(55.5, -20)
+shape = SubResource("RectangleShape2D_tj0fb")
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=2088425854]
+libraries/ = SubResource("AnimationLibrary_hvh0g")
+
+[connection signal="body_entered" from="Area2D" to="." method="_on_area_2d_body_entered"]

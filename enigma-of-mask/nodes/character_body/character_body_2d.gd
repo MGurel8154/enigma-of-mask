@@ -1,21 +1,29 @@
 extends CharacterBody2D
 
 var SPEED = 200.0
-const JUMP_VELOCITY = -400.0
+const JUMP_VELOCITY = -300.0
 const BOOST_VELOCITY = -800.0
 var can_control:= true
 
 @onready var camera: Camera2D = get_node("Camera2D")
 @onready var animated_sprite: AnimatedSprite2D = get_node("AnimatedSprite2D")
 
+@export var cam_zoom: int = 3
+
 enum masks { GAS_MASK, BLACK_MASK, NO_MASK }
 var current_mask: masks = masks.NO_MASK
+var mask_timeout = false
 
 var mask_names = {
     masks.GAS_MASK: "gas_mask",
     masks.BLACK_MASK: "black_mask",
     masks.NO_MASK: "mask_down",
 }
+
+func _ready() -> void:
+    change_to_mask(masks.NO_MASK)
+    camera.zoom = cam_zoom*Vector2.ONE
+    $MaskTimeout.timeout.connect(_on_mask_timeout_ended)
 
 signal mask_changed(current_mask)
 
@@ -69,15 +77,21 @@ func _input(event: InputEvent) -> void:
 
 
 func change_to_mask(mask: masks):
+    if mask_timeout:
+        return
+    
     if mask == masks.NO_MASK:
-        $MaskeLabel.text = "Maskesiz"
+        $CanvasLayer/Vignette.hide()
     if mask == masks.GAS_MASK:
-        $MaskeLabel.text = "Gaz maskesi"
+        $CanvasLayer/Vignette.show()
     if mask == masks.BLACK_MASK:
-        $MaskeLabel.text = "Siyah maske"
+        $CanvasLayer/Vignette.show()
     current_mask = mask
 
-    mask_changed.emit(current_mask)
+    mask_timeout = true
+    $MaskTimeout.start()
+
+    StateMachine.on_mask_changed.emit(mask_names[current_mask])
 
 func bounce():
     velocity.y = JUMP_VELOCITY
@@ -87,5 +101,8 @@ func death():
     SceneManager.goto_scene("test")
 
 func boost(force):
-    camera.shake_camera.emit()
+    camera.shake_camera.emit(false)
     velocity = force
+
+func _on_mask_timeout_ended():
+    mask_timeout = false
