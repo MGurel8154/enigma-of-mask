@@ -1,0 +1,48 @@
+[gd_scene format=3 uid="uid://bjh60874ikjp2"]
+
+[ext_resource type="Script" uid="uid://dwxv1y6judaix" path="res://scripts/door.gd" id="1_nmmve"]
+
+[sub_resource type="BoxMesh" id="BoxMesh_43sdd"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_43sdd"]
+size = Vector2(24.193546, 50)
+
+[sub_resource type="LabelSettings" id="LabelSettings_43sdd"]
+font_size = 14
+
+[node name="Door" type="StaticBody2D" unique_id=43146195]
+script = ExtResource("1_nmmve")
+
+[node name="MeshInstance2D" type="MeshInstance2D" parent="." unique_id=414462495]
+modulate = Color(0.65945375, 0.41928014, 0.18520984, 1)
+scale = Vector2(25, -49.999992)
+mesh = SubResource("BoxMesh_43sdd")
+
+[node name="Area2D" type="Area2D" parent="." unique_id=968448433]
+collision_layer = 0
+collision_mask = 128
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D" unique_id=1720374228]
+scale = Vector2(1.24, 1)
+shape = SubResource("RectangleShape2D_43sdd")
+
+[node name="Label" type="Label" parent="." unique_id=2086243242]
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -43.0
+offset_top = -46.0
+offset_right = 43.0
+offset_bottom = -26.0
+grow_horizontal = 2
+grow_vertical = 2
+pivot_offset = Vector2(32.5, 0)
+size_flags_horizontal = 4
+text = "E tuşuna bas"
+label_settings = SubResource("LabelSettings_43sdd")
+horizontal_alignment = 1
+
+[connection signal="body_entered" from="Area2D" to="." method="_on_area_2d_body_entered"]
+[connection signal="body_exited" from="Area2D" to="." method="_on_area_2d_body_exited"]

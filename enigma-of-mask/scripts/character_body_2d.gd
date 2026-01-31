@@ -28,4 +28,4 @@ func bounce():
 
 func death():
     print("dead")
-    queue_free()
+    get_tree().call_deferred("reload_current_scene")

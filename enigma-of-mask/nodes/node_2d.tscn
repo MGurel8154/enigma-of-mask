@@ -2,6 +2,7 @@
 
 [ext_resource type="PackedScene" uid="uid://t5ffknvt7e24" path="res://nodes/character_body_2d.tscn" id="1_papbn"]
 [ext_resource type="PackedScene" uid="uid://c5qvs1giwbjcn" path="res://nodes/Spider.tscn" id="2_qscmc"]
+[ext_resource type="PackedScene" uid="uid://bjh60874ikjp2" path="res://nodes/door.tscn" id="3_qscmc"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_17her"]
 size = Vector2(54, 22)
@@ -37,3 +38,7 @@ position = Vector2(270, 208)
 
 [node name="Spider3" parent="." unique_id=582341747 instance=ExtResource("2_qscmc")]
 position = Vector2(310, 208)
+
+[node name="Door" parent="." unique_id=43146195 instance=ExtResource("3_qscmc")]
+z_index = -1
+position = Vector2(485, 196.8)
