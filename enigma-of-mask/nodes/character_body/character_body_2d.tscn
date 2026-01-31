@@ -23,3 +23,8 @@ shape = SubResource("CapsuleShape2D_dwcx5")
 [node name="MeshInstance2D" type="MeshInstance2D" parent="." unique_id=621287231]
 scale = Vector2(40, 37.073)
 mesh = SubResource("CapsuleMesh_17her")
+
+[node name="BoostTimer" type="Timer" parent="." unique_id=1571050459]
+process_callback = 0
+wait_time = 0.1
+one_shot = true

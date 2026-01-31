@@ -1,9 +1,8 @@
 extends CharacterBody2D
 
-const SPEED = 300.0
+const SPEED = 200.0
 const JUMP_VELOCITY = -400.0
 const BOOST_VELOCITY = -800.0
-
 
 func _physics_process(delta: float) -> void:
     # Add the gravity.
@@ -31,5 +30,5 @@ func death():
     print("dead")
     Game.goto_scene("node_2d")
 
-func boost():
-    velocity.y = BOOST_VELOCITY
+func boost(force):
+    velocity = force
