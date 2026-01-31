@@ -1,8 +1,9 @@
 [gd_scene format=3 uid="uid://fh8q3c6p388o"]
 
-[ext_resource type="PackedScene" uid="uid://t5ffknvt7e24" path="res://nodes/character_body_2d.tscn" id="1_papbn"]
-[ext_resource type="PackedScene" uid="uid://c5qvs1giwbjcn" path="res://nodes/Spider.tscn" id="2_qscmc"]
-[ext_resource type="PackedScene" uid="uid://bjh60874ikjp2" path="res://nodes/door.tscn" id="3_qscmc"]
+[ext_resource type="PackedScene" uid="uid://t5ffknvt7e24" path="res://nodes/character_body/character_body_2d.tscn" id="1_rnjyy"]
+[ext_resource type="PackedScene" uid="uid://c5qvs1giwbjcn" path="res://nodes/spider/Spider.tscn" id="2_4vge2"]
+[ext_resource type="PackedScene" uid="uid://bjh60874ikjp2" path="res://nodes/door/door.tscn" id="3_04qyp"]
+[ext_resource type="PackedScene" uid="uid://wue6jr1pdwsw" path="res://scenes/PresentingB/PresentingB.tscn" id="4_4vge2"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_17her"]
 size = Vector2(54, 22)
@@ -11,7 +12,7 @@ size = Vector2(54, 22)
 
 [node name="Node2D" type="Node2D" unique_id=75975413]
 
-[node name="Character" parent="." unique_id=1961648098 instance=ExtResource("1_papbn")]
+[node name="Character" parent="." unique_id=1961648098 instance=ExtResource("1_rnjyy")]
 position = Vector2(53, -2)
 
 [node name="Camera2D" type="Camera2D" parent="Character" unique_id=595733044]
@@ -30,15 +31,16 @@ shape = SubResource("RectangleShape2D_17her")
 scale = Vector2(54.5, 22.499998)
 mesh = SubResource("BoxMesh_papbn")
 
-[node name="Spider" parent="." unique_id=1138655537 instance=ExtResource("2_qscmc")]
+[node name="Spider" parent="." unique_id=1138655537 instance=ExtResource("2_4vge2")]
 position = Vector2(230, 208)
 
-[node name="Spider2" parent="." unique_id=1181194769 instance=ExtResource("2_qscmc")]
+[node name="Spider2" parent="." unique_id=1181194769 instance=ExtResource("2_4vge2")]
 position = Vector2(270, 208)
 
-[node name="Spider3" parent="." unique_id=582341747 instance=ExtResource("2_qscmc")]
+[node name="Spider3" parent="." unique_id=582341747 instance=ExtResource("2_4vge2")]
 position = Vector2(310, 208)
 
-[node name="Door" parent="." unique_id=43146195 instance=ExtResource("3_qscmc")]
+[node name="Door" parent="." unique_id=43146195 instance=ExtResource("3_04qyp")]
 z_index = -1
 position = Vector2(485, 196.8)
+destination_scene = ExtResource("4_4vge2")

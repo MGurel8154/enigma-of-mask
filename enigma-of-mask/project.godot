@@ -15,9 +15,13 @@ compatibility/default_parent_skeleton_in_mesh_instance_3d=true
 [application]
 
 config/name="Enigma of Mask"
-run/main_scene="uid://fh8q3c6p388o"
+run/main_scene="uid://cyhohycxqtlrg"
 config/features=PackedStringArray("4.6", "GL Compatibility")
 config/icon="res://icon.svg"
+
+[autoload]
+
+Game="*uid://c1pxspdu1mtf"
 
 [input]
 

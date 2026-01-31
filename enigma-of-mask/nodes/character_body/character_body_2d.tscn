@@ -1,6 +1,6 @@
 [gd_scene format=3 uid="uid://t5ffknvt7e24"]
 
-[ext_resource type="Script" uid="uid://d1y7gbmapi1fd" path="res://scripts/character_body_2d.gd" id="1_yuc7q"]
+[ext_resource type="Script" uid="uid://d1y7gbmapi1fd" path="res://nodes/character_body/character_body_2d.gd" id="1_yuc7q"]
 
 [sub_resource type="CapsuleShape2D" id="CapsuleShape2D_dwcx5"]
 radius = 10.137948

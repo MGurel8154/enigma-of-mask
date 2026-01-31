@@ -1,8 +1,8 @@
 extends StaticBody2D
 
 var player_in_range = false
-var is_open = false
 
+@export var destination_scene: PackedScene
 @onready var sprite = $MeshInstance2D
 @onready var label = $Label
 
@@ -24,14 +24,7 @@ func _on_area_2d_body_exited(body: Node2D) -> void:
 func _input(event):
     if player_in_range and event.is_action_pressed("interact"):
         print("keypressed")
-        toggle_door()
+        key_pressed()
 
-func toggle_door():
-    is_open = !is_open
-    
-    if is_open:
-        sprite.modulate.a = 0.3
-        print("Kapı açıldı, artık geçebilirsin.")
-    else:
-        sprite.modulate.a = 1.0
-        print("Kapı kapandı, artık duvarsın.")
+func key_pressed():
+    Game.ChangeToScene(destination_scene)

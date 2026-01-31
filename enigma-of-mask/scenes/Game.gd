@@ -1,7 +1,8 @@
 extends Node
 
 var main_menu: PackedScene = preload("res://scenes/UI/MainMenu.tscn")
-var presenting_a: PackedScene = preload("res://scenes/PresentingA/PresentingA.tscn")
+# var presenting_a: PackedScene = preload("res://scenes/PresentingA/PresentingA.tscn")
+var presenting_a: PackedScene = preload("res://scenes/node_2d.tscn")
 var presenting_b: PackedScene = preload("res://scenes/PresentingB/PresentingB.tscn")
 
 var active_scene: Node2D
