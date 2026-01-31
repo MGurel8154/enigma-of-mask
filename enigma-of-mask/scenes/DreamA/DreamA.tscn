@@ -1,0 +1,127 @@
+[gd_scene format=3 uid="uid://dukx6ilicsu83"]
+
+[ext_resource type="Script" uid="uid://bf8hkb7kw04nq" path="res://scenes/DreamA/dream_a.gd" id="1_51nnb"]
+[ext_resource type="Texture2D" uid="uid://dy4rofq2mwjb6" path="res://1 2 3/Concertofalltimes-Sheet.png" id="1_gongc"]
+[ext_resource type="Script" uid="uid://bxup4jpls6co2" path="res://scenes/PresentingA/animated_sprite_2d.gd" id="2_b2l01"]
+[ext_resource type="Shader" uid="uid://bkqp30vowwktk" path="res://shaders/crt_vhs.gdshader" id="3_lpxyx"]
+[ext_resource type="PackedScene" uid="uid://t5ffknvt7e24" path="res://nodes/character_body/character_body_2d.tscn" id="4_b2l01"]
+[ext_resource type="PackedScene" uid="uid://c4uret1vcw8sh" path="res://nodes/boost_pipe/boost_pipe.tscn" id="5_lpxyx"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_b2l01"]
+atlas = ExtResource("1_gongc")
+region = Rect2(0, 0, 128, 128)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_lpxyx"]
+atlas = ExtResource("1_gongc")
+region = Rect2(128, 0, 128, 128)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_51nnb"]
+atlas = ExtResource("1_gongc")
+region = Rect2(256, 0, 128, 128)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ynpp1"]
+atlas = ExtResource("1_gongc")
+region = Rect2(384, 0, 128, 128)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_py7nu"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_b2l01")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_lpxyx")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_51nnb")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_ynpp1")
+}],
+"loop": true,
+"name": &"default",
+"speed": 5.0
+}]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_ynpp1"]
+shader = ExtResource("3_lpxyx")
+shader_parameter/brightness = 1.02
+shader_parameter/contrast = 1.08
+shader_parameter/saturation = 1.1
+shader_parameter/gamma = 1.05
+shader_parameter/curvature = 0.10000000475
+shader_parameter/corner_soften = 0.06
+shader_parameter/vignette = 0.38
+shader_parameter/scanline_strength = 0.95
+shader_parameter/scanline_density = 1.590000051775
+shader_parameter/interlace_strength = 0.2
+shader_parameter/mask_strength = 0.22
+shader_parameter/mask_scale = 0.5
+shader_parameter/chroma_offset_px = 6.0
+shader_parameter/luma_smear_px = 5.2530002495175
+shader_parameter/jitter_px = 3.16800015048
+shader_parameter/wobble_px = 1.5
+shader_parameter/tape_noise = 0.22
+shader_parameter/tape_lines = 0.35
+shader_parameter/roll_speed = 0.1
+shader_parameter/roll_strength = 0.15
+shader_parameter/glow_strength = 0.25
+shader_parameter/glow_threshold = 0.5050000239875
+
+[node name="DreamA" type="Node2D" unique_id=1942246916]
+script = ExtResource("1_51nnb")
+
+[node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=994219300]
+layer = -10
+
+[node name="ColorRect" type="ColorRect" parent="CanvasLayer" unique_id=661862332]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.10822462, 0.10822461, 0.10822461, 1)
+metadata/_edit_use_anchors_ = true
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=2131704522]
+position = Vector2(960, 540)
+scale = Vector2(7, 7)
+sprite_frames = SubResource("SpriteFrames_py7nu")
+speed_scale = 0.1
+script = ExtResource("2_b2l01")
+frame_count = 4
+frame_durations = Dictionary[int, float]({
+0: 2.0,
+1: 1.0,
+2: 2.0,
+3: 1.0
+})
+
+[node name="Character" parent="." unique_id=749380958 instance=ExtResource("4_b2l01")]
+position = Vector2(583, 326.00003)
+floor_max_angle = 1.0471976
+
+[node name="BoostPipe" parent="." unique_id=417493818 instance=ExtResource("5_lpxyx")]
+position = Vector2(820, 548)
+force = Vector2(0, -1200)
+
+[node name="Ground" type="StaticBody2D" parent="." unique_id=2024717691]
+position = Vector2(559, 228.00002)
+scale = Vector2(19.9381, 0.5546846)
+collision_mask = 128
+metadata/_edit_group_ = true
+
+[node name="CollisionPolygon2D" type="CollisionPolygon2D" parent="Ground" unique_id=1749329075]
+position = Vector2(11.736324, 576.9044)
+polygon = PackedVector2Array(-14.193932, -120.78937, -13.943155, 86.535645, -5.015522, 158.64868, 24.876995, 176.677, 30.845463, 66.70459, 30.895618, -129.80347, 20.463333, -1.8027954, 0, 0, 0, 0)
+
+[node name="shader" type="CanvasLayer" parent="." unique_id=982409716]
+
+[node name="ColorRect" type="ColorRect" parent="shader" unique_id=249527099]
+material = SubResource("ShaderMaterial_ynpp1")
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+metadata/_edit_use_anchors_ = true

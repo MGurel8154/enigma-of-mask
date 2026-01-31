@@ -27,4 +27,4 @@ func _input(event):
         key_pressed()
 
 func key_pressed():
-    Game.goto_scene(destination_scene_name)
+    SceneManager.goto_scene(destination_scene_name)
