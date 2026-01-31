@@ -1,8 +1,111 @@
 [gd_scene format=3 uid="uid://c8poto1snpjlv"]
 
-[node name="PresentingA" type="Node2D" unique_id=1318930972]
+[ext_resource type="Texture2D" uid="uid://bldjkfasijsld" path="res://1 2 3/japanesechef-Sheet.png" id="1_clli6"]
+[ext_resource type="Script" uid="uid://c453c0xrvajvo" path="res://scenes/PresentingA/presenting_a.gd" id="1_u1qa6"]
+[ext_resource type="Script" uid="uid://bxup4jpls6co2" path="res://scenes/PresentingA/animated_sprite_2d.gd" id="2_e3h2u"]
+[ext_resource type="FontFile" uid="uid://c44h6kmjvxdu2" path="res://GenEiAntiquePv6-M.ttf" id="3_44sn5"]
+[ext_resource type="Shader" uid="uid://bkqp30vowwktk" path="res://shaders/crt_vhs.gdshader" id="3_fa6x3"]
 
-[node name="Label" type="Label" parent="." unique_id=1916490302]
-offset_right = 40.0
-offset_bottom = 23.0
-text = "Presenting A"
+[sub_resource type="AtlasTexture" id="AtlasTexture_fa6x3"]
+atlas = ExtResource("1_clli6")
+region = Rect2(128, 0, 128, 128)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_e3h2u"]
+atlas = ExtResource("1_clli6")
+region = Rect2(0, 0, 128, 128)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_44sn5"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_fa6x3")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_e3h2u")
+}],
+"loop": false,
+"name": &"default",
+"speed": 1.5
+}]
+
+[sub_resource type="LabelSettings" id="LabelSettings_fa6x3"]
+font = ExtResource("3_44sn5")
+font_size = 64
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_44sn5"]
+shader = ExtResource("3_fa6x3")
+shader_parameter/brightness = 1.02
+shader_parameter/contrast = 1.08
+shader_parameter/saturation = 1.1
+shader_parameter/gamma = 1.05
+shader_parameter/curvature = 0.10000000475
+shader_parameter/corner_soften = 0.06
+shader_parameter/vignette = 0.38
+shader_parameter/scanline_strength = 0.95
+shader_parameter/scanline_density = 1.15
+shader_parameter/interlace_strength = 0.2
+shader_parameter/mask_strength = 0.22
+shader_parameter/mask_scale = 1.0
+shader_parameter/chroma_offset_px = 1.6
+shader_parameter/luma_smear_px = 2.2
+shader_parameter/jitter_px = 1.8
+shader_parameter/wobble_px = 1.5
+shader_parameter/tape_noise = 0.22
+shader_parameter/tape_lines = 0.35
+shader_parameter/roll_speed = 0.1
+shader_parameter/roll_strength = 0.15
+shader_parameter/glow_strength = 0.25
+shader_parameter/glow_threshold = 0.5050000239875
+
+[node name="PresentingA" type="Node2D" unique_id=1318930972]
+script = ExtResource("1_u1qa6")
+
+[node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=1551761252]
+layer = -10
+
+[node name="ColorRect" type="ColorRect" parent="CanvasLayer" unique_id=2031380430]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.10822462, 0.10822461, 0.10822461, 1)
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=463520003]
+position = Vector2(960, 540)
+scale = Vector2(7, 7)
+sprite_frames = SubResource("SpriteFrames_44sn5")
+frame_progress = 0.27162614
+script = ExtResource("2_e3h2u")
+frame_count = 2
+loop_count = 2
+frame_durations = Dictionary[int, int]({
+0: 1.0,
+1: 2.0
+})
+
+[node name="shader" type="CanvasLayer" parent="." unique_id=649504754]
+
+[node name="Label" type="Label" parent="shader" unique_id=1916490302]
+anchors_preset = -1
+anchor_left = 0.504
+anchor_top = 0.13800001
+anchor_right = 0.504
+anchor_bottom = 0.13800001
+offset_left = -66.67999
+offset_top = -11.040009
+offset_right = 365.32
+offset_bottom = 124.95999
+grow_horizontal = 2
+text = "寿司処"
+label_settings = SubResource("LabelSettings_fa6x3")
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="ColorRect" type="ColorRect" parent="shader" unique_id=1091264975]
+material = SubResource("ShaderMaterial_44sn5")
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2

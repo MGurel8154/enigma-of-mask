@@ -1,6 +1,7 @@
 [gd_scene format=3 uid="uid://t5ffknvt7e24"]
 
 [ext_resource type="Script" uid="uid://d1y7gbmapi1fd" path="res://nodes/character_body/character_body_2d.gd" id="1_yuc7q"]
+[ext_resource type="Script" uid="uid://ctdbivohrhh1l" path="res://nodes/character_body/Camera.gd" id="2_jo0x4"]
 
 [sub_resource type="CapsuleShape2D" id="CapsuleShape2D_dwcx5"]
 radius = 10.137948
@@ -23,3 +24,27 @@ shape = SubResource("CapsuleShape2D_dwcx5")
 [node name="MeshInstance2D" type="MeshInstance2D" parent="." unique_id=621287231]
 scale = Vector2(40, 37.073)
 mesh = SubResource("CapsuleMesh_17her")
+
+[node name="Camera2D" type="Camera2D" parent="." unique_id=1578386863]
+zoom = Vector2(3, 3)
+position_smoothing_enabled = true
+script = ExtResource("2_jo0x4")
+random_strength = 7.0
+shake_fade = 10.0
+
+[node name="MaskeLabel" type="Label" parent="." unique_id=1476597563]
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -35.5
+offset_top = -60.0
+offset_right = 35.5
+offset_bottom = -37.0
+grow_horizontal = 2
+grow_vertical = 2
+size_flags_horizontal = 4
+text = "Maskesiz"
+horizontal_alignment = 1
+vertical_alignment = 1

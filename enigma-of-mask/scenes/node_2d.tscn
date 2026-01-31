@@ -13,10 +13,7 @@ size = Vector2(54, 22)
 [node name="Node2D" type="Node2D" unique_id=75975413]
 
 [node name="Character" parent="." unique_id=1961648098 instance=ExtResource("1_rnjyy")]
-position = Vector2(53, -2)
-
-[node name="Camera2D" type="Camera2D" parent="Character" unique_id=595733044]
-zoom = Vector2(1.4, 1.4)
+position = Vector2(53.000004, 192)
 
 [node name="Ground" type="StaticBody2D" parent="." unique_id=455342571]
 position = Vector2(559, 228.00002)
@@ -46,4 +43,5 @@ position = Vector2(485, 196.8)
 destination_scene_name = "presenting_a"
 
 [node name="BoostPipe" parent="." unique_id=417493818 instance=ExtResource("5_04qyp")]
-position = Vector2(690, 222)
+position = Vector2(678, 221)
+force = Vector2(20, -600)
