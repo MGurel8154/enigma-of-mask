@@ -3,6 +3,7 @@ extends CharacterBody2D
 const SPEED = 200.0
 const JUMP_VELOCITY = -400.0
 const BOOST_VELOCITY = -800.0
+var can_control:= true
 
 @onready var camera: Camera2D = get_node("Camera2D")
 @onready var animated_sprite: AnimatedSprite2D = get_node("AnimatedSprite2D")
@@ -23,7 +24,8 @@ func _physics_process(delta: float) -> void:
     # As good practice, you should replace UI actions with custom gameplay actions.
     var direction := Input.get_axis("ui_left", "ui_right")
     if direction:
-        velocity.x = direction * SPEED
+        if can_control:
+            velocity.x = direction * SPEED
 
         animated_sprite.play("mask_down_run")
         if velocity.x < 0:
@@ -31,7 +33,10 @@ func _physics_process(delta: float) -> void:
         if velocity.x > 0:
             animated_sprite.flip_h = false
     else:
-        velocity.x = move_toward(velocity.x, 0, SPEED)
+        if can_control:
+            velocity.x = move_toward(velocity.x, 0, SPEED)
+        else: 
+            velocity.x = move_toward(velocity.x, 0, 2)
 
         animated_sprite.play("mask_down_idle")
 
