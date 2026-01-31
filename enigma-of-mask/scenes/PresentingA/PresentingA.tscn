@@ -1,8 +1,40 @@
 [gd_scene format=3 uid="uid://c8poto1snpjlv"]
 
+[ext_resource type="Texture2D" uid="uid://bldjkfasijsld" path="res://1 2 3/japanesechef-Sheet.png" id="1_clli6"]
+[ext_resource type="Script" uid="uid://bxup4jpls6co2" path="res://scenes/PresentingA/animated_sprite_2d.gd" id="2_e3h2u"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_e3h2u"]
+atlas = ExtResource("1_clli6")
+region = Rect2(0, 0, 128, 128)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_fa6x3"]
+atlas = ExtResource("1_clli6")
+region = Rect2(128, 0, 128, 128)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_44sn5"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_e3h2u")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_fa6x3")
+}],
+"loop": true,
+"name": &"default",
+"speed": 1.5
+}]
+
 [node name="PresentingA" type="Node2D" unique_id=1318930972]
 
 [node name="Label" type="Label" parent="." unique_id=1916490302]
 offset_right = 40.0
 offset_bottom = 23.0
 text = "Presenting A"
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=463520003]
+position = Vector2(960, 540)
+scale = Vector2(5, 5)
+sprite_frames = SubResource("SpriteFrames_44sn5")
+frame_progress = 0.27162614
+script = ExtResource("2_e3h2u")
