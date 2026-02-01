@@ -54,7 +54,7 @@ anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
-color = Color(0.6668104, 0.7274355, 1, 0.61960787)
+color = Color(0, 0.8711634, 0.6623197, 0.61960787)
 metadata/_edit_use_anchors_ = true
 
 [node name="Ground" type="StaticBody2D" parent="." unique_id=1566421379]
@@ -67,7 +67,7 @@ collision_mask = 128
 script = ExtResource("2_fs5x0")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Death" unique_id=1571924426]
-position = Vector2(1850, 988.5)
+position = Vector2(1850, 1118)
 shape = SubResource("RectangleShape2D_csm83")
 
 [node name="CollisionShape2D4" type="CollisionShape2D" parent="Death" unique_id=1058886248]
@@ -87,7 +87,6 @@ shape = SubResource("RectangleShape2D_csm83")
 [node name="Hud" parent="." unique_id=409540075 instance=ExtResource("3_048n1")]
 
 [node name="shader" type="CanvasLayer" parent="." unique_id=822162353]
-visible = false
 
 [node name="ColorRect" type="ColorRect" parent="shader" unique_id=1333118425]
 material = SubResource("ShaderMaterial_rddvt")
@@ -152,10 +151,10 @@ position = Vector2(502, 680)
 position = Vector2(296, 634)
 
 [node name="Dogramatahtasi21" parent="." unique_id=1612658251 instance=ExtResource("5_mo8pg")]
-position = Vector2(388, 886)
+position = Vector2(388, 998)
 
 [node name="Door" parent="." unique_id=43146195 instance=ExtResource("6_7abh3")]
-position = Vector2(371, 857)
+position = Vector2(371, 969)
 destination_scene_name = "MainMenu"
 
 [node name="BoostPipe" parent="." unique_id=417493818 instance=ExtResource("7_sfopp")]
@@ -170,8 +169,18 @@ force = Vector2(0, -500)
 position = Vector2(667, 270)
 rotation = 3.1415927
 
+[node name="Spider2" parent="." unique_id=1148268242 instance=ExtResource("8_35e23")]
+position = Vector2(660, 695)
+
+[node name="Spider3" parent="." unique_id=401102470 instance=ExtResource("8_35e23")]
+position = Vector2(269, 602)
+
 [node name="Satir" parent="." unique_id=367886072 instance=ExtResource("9_3txpu")]
 position = Vector2(781.9999, 246)
+scale = Vector2(0.5265903, 0.5265903)
+
+[node name="Satir5" parent="." unique_id=1807627642 instance=ExtResource("9_3txpu")]
+position = Vector2(444.9999, 368)
 scale = Vector2(0.5265903, 0.5265903)
 
 [node name="Satir2" parent="." unique_id=78295173 instance=ExtResource("9_3txpu")]
@@ -192,23 +201,33 @@ scale = Vector2(-0.348, 0.348)
 
 [node name="CrowdedGuys2" parent="." unique_id=583267119 instance=ExtResource("10_t67tg")]
 position = Vector2(1549, 604)
-scale = Vector2(0.3475952, 0.3475952)
+scale = Vector2(-0.348, 0.348)
 
 [node name="Guard" parent="." unique_id=1140256150 instance=ExtResource("11_kykh3")]
 position = Vector2(1226, 366)
 scale = Vector2(-1, 1)
-force = Vector2(-600, 0)
+force = Vector2(-900, -300)
 
 [node name="Speaker" parent="." unique_id=360665340 instance=ExtResource("12_khcr7")]
-position = Vector2(997, 637)
+position = Vector2(945, 637)
 
-[node name="CollisionShape2D" parent="Speaker/Area2D" parent_id_path=PackedInt32Array(360665340, 946070819) index="0" unique_id=363878365]
+[node name="Area2D" parent="Speaker" index="1" unique_id=946070819]
+position = Vector2(-101, -47)
+
+[node name="CollisionShape2D" parent="Speaker/Area2D" index="0" unique_id=363878365]
 position = Vector2(315, -3)
 
 [node name="Character" parent="." unique_id=749380958 instance=ExtResource("13_lggbl")]
 position = Vector2(564, 382)
 floor_snap_length = 0.5
 
+[node name="BoostPipe3" parent="." unique_id=1276811197 instance=ExtResource("7_sfopp")]
+position = Vector2(591, 602)
+rotation = 3.1415927
+force = Vector2(0, 1000)
+
 [connection signal="body_entered" from="Death" to="Death" method="_on_body_entered"]
 
+[editable path="CrowdedGuys"]
+[editable path="CrowdedGuys2"]
 [editable path="Speaker"]
