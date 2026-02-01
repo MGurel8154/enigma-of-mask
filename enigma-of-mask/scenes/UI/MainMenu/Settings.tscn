@@ -1,7 +1,16 @@
 [gd_scene format=3 uid="uid://dfr1gql3n68yf"]
 
+[ext_resource type="Theme" uid="uid://cw2qv4pmir4hq" path="res://new_theme.tres" id="1_d76md"]
+
 [sub_resource type="LabelSettings" id="LabelSettings_3pmu4"]
-font_size = 32
+font_size = 117
+shadow_size = 14
+shadow_color = Color(0, 0, 0, 1)
+
+[sub_resource type="LabelSettings" id="LabelSettings_bc0ev"]
+font_size = 56
+shadow_size = 27
+shadow_color = Color(0, 0, 0, 1)
 
 [node name="Settings" type="Control" unique_id=1242411927]
 layout_mode = 3
@@ -10,15 +19,7 @@ anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
-
-[node name="ColorRect" type="ColorRect" parent="." unique_id=1423269964]
-layout_mode = 1
-anchors_preset = 15
-anchor_right = 1.0
-anchor_bottom = 1.0
-grow_horizontal = 2
-grow_vertical = 2
-color = Color(0.05770333, 0.19040054, 0.2954782, 1)
+theme = ExtResource("1_d76md")
 
 [node name="VBoxContainer" type="VBoxContainer" parent="." unique_id=389177815]
 layout_mode = 1
@@ -34,76 +35,64 @@ custom_minimum_size = Vector2(200, 100)
 layout_mode = 2
 size_flags_horizontal = 4
 size_flags_vertical = 1
-text = "Ayarlar"
+text = "Settings"
 label_settings = SubResource("LabelSettings_3pmu4")
 horizontal_alignment = 1
 
 [node name="VBoxContainer3" type="VBoxContainer" parent="VBoxContainer" unique_id=1685783550]
-custom_minimum_size = Vector2(200, 60)
+custom_minimum_size = Vector2(400, 0)
 layout_mode = 2
 size_flags_horizontal = 4
 
 [node name="Label" type="Label" parent="VBoxContainer/VBoxContainer3" unique_id=1407005716]
 layout_mode = 2
-text = "Genel"
+text = "Master"
+label_settings = SubResource("LabelSettings_bc0ev")
 
 [node name="MasterSlider" type="HSlider" parent="VBoxContainer/VBoxContainer3" unique_id=202385564]
 unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 50)
 layout_mode = 2
 max_value = 1.0
 step = 0.05
 
 [node name="VBoxContainer" type="VBoxContainer" parent="VBoxContainer" unique_id=1803300918]
-custom_minimum_size = Vector2(200, 60)
+custom_minimum_size = Vector2(400, 0)
 layout_mode = 2
 size_flags_horizontal = 4
 
 [node name="Label" type="Label" parent="VBoxContainer/VBoxContainer" unique_id=563777238]
 layout_mode = 2
-text = "Müzik"
+text = "Music"
+label_settings = SubResource("LabelSettings_bc0ev")
 
 [node name="MusicSlider" type="HSlider" parent="VBoxContainer/VBoxContainer" unique_id=73863532]
 unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 50)
 layout_mode = 2
 max_value = 1.0
 step = 0.05
 
 [node name="VBoxContainer2" type="VBoxContainer" parent="VBoxContainer" unique_id=1458945015]
-custom_minimum_size = Vector2(200, 60)
+custom_minimum_size = Vector2(400, 0)
 layout_mode = 2
 size_flags_horizontal = 4
 
 [node name="Label" type="Label" parent="VBoxContainer/VBoxContainer2" unique_id=205544858]
 layout_mode = 2
-text = "Çevre"
+text = "FX"
+label_settings = SubResource("LabelSettings_bc0ev")
 
 [node name="EnvSlider" type="HSlider" parent="VBoxContainer/VBoxContainer2" unique_id=102128325]
 unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 50)
 layout_mode = 2
 max_value = 1.0
 step = 0.05
 
-[node name="VBoxContainer4" type="VBoxContainer" parent="VBoxContainer" unique_id=1706031369]
-custom_minimum_size = Vector2(200, 60)
-layout_mode = 2
-size_flags_horizontal = 4
-
-[node name="Label" type="Label" parent="VBoxContainer/VBoxContainer4" unique_id=344044909]
-layout_mode = 2
-text = "Dil"
-
-[node name="Language" type="OptionButton" parent="VBoxContainer/VBoxContainer4" unique_id=1455495173]
-layout_mode = 2
-selected = 0
-item_count = 2
-popup/item_0/text = "Türkçe"
-popup/item_0/id = 0
-popup/item_1/text = "English"
-popup/item_1/id = 1
-
 [node name="Back" type="Button" parent="VBoxContainer" unique_id=941598928]
 unique_name_in_owner = true
-custom_minimum_size = Vector2(200, 0)
+custom_minimum_size = Vector2(400, 120)
 layout_mode = 2
 size_flags_horizontal = 4
 text = "Back"

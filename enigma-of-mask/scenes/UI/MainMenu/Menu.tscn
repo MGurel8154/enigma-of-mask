@@ -1,7 +1,15 @@
 [gd_scene format=3 uid="uid://dltu35iqvehah"]
 
+[ext_resource type="FontFile" uid="uid://ti4qi0p3y8tp" path="res://go3v2.ttf" id="1_r4jn7"]
+[ext_resource type="Theme" uid="uid://cw2qv4pmir4hq" path="res://new_theme.tres" id="1_yr7ud"]
+
 [sub_resource type="LabelSettings" id="LabelSettings_imccw"]
-font_size = 32
+font = ExtResource("1_r4jn7")
+font_size = 96
+outline_size = 5
+outline_color = Color(0, 0, 0, 1)
+shadow_size = 29
+shadow_color = Color(0.9161114, 0.66473794, 1, 1)
 
 [node name="Menu" type="Control" unique_id=1379676719]
 layout_mode = 3
@@ -10,15 +18,7 @@ anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
-
-[node name="ColorRect" type="ColorRect" parent="." unique_id=776976407]
-layout_mode = 1
-anchors_preset = 15
-anchor_right = 1.0
-anchor_bottom = 1.0
-grow_horizontal = 2
-grow_vertical = 2
-color = Color(0.05770333, 0.19040054, 0.2954782, 1)
+theme = ExtResource("1_yr7ud")
 
 [node name="VBoxContainer" type="VBoxContainer" parent="." unique_id=1609704841]
 layout_mode = 1
@@ -27,6 +27,7 @@ anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
+theme_override_constants/separation = 28
 alignment = 1
 
 [node name="Title" type="Label" parent="VBoxContainer" unique_id=1114417719]
@@ -34,20 +35,24 @@ custom_minimum_size = Vector2(200, 100)
 layout_mode = 2
 size_flags_horizontal = 4
 size_flags_vertical = 1
-text = "Enigma of Mask"
+text = "Mask of Trauma"
 label_settings = SubResource("LabelSettings_imccw")
 horizontal_alignment = 1
 
+[node name="Control" type="Control" parent="VBoxContainer" unique_id=1164965197]
+custom_minimum_size = Vector2(0, 50)
+layout_mode = 2
+
 [node name="Start" type="Button" parent="VBoxContainer" unique_id=1101463636]
 unique_name_in_owner = true
-custom_minimum_size = Vector2(200, 0)
+custom_minimum_size = Vector2(400, 120)
 layout_mode = 2
 size_flags_horizontal = 4
-text = "Başla"
+text = "Start"
 
 [node name="Options" type="Button" parent="VBoxContainer" unique_id=300418999]
 unique_name_in_owner = true
-custom_minimum_size = Vector2(200, 0)
+custom_minimum_size = Vector2(400, 120)
 layout_mode = 2
 size_flags_horizontal = 4
-text = "Ayarlar"
+text = "Settings"
