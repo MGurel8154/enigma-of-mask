@@ -23,7 +23,7 @@ func _ready():
   env_slider.value = db_to_linear(AudioServer.get_bus_volume_db(2))
 
 func _on_start_button_pressed():
-  SceneManager.goto_scene(StateMachine.next_scene_name())
+  SceneManager.goto_scene("PresentingA")
 
 func _on_settings_button_pressed():
   menu.hide()

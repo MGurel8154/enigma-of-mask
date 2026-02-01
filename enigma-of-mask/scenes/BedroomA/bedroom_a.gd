@@ -7,7 +7,7 @@ func _ready():
     $AnimatedSprite2D.on_frame.connect(_on_frame)
 
 func _animation_ended():
-    SceneManager.goto_scene(StateMachine.next_scene_name())
+    SceneManager.goto_scene("DreamA")
 
 func _on_frame(frame):
     if frame == 1:

@@ -109,7 +109,7 @@ func bounce():
     velocity.y = JUMP_VELOCITY
 
 func death():
-    SceneManager.goto_scene(StateMachine.game_flow[StateMachine.current_flow_index])
+    SceneManager.goto_scene(get_tree().root.get_child(-1).name)
 
 func boost(force):
     camera.shake_camera.emit(false)

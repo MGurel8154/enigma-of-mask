@@ -107,7 +107,7 @@ position = Vector2(562, 421)
 
 [node name="Door" parent="." unique_id=43146195 instance=ExtResource("6_25g1t")]
 position = Vector2(639, -56)
-destination_position = Vector2(755, 0)
+destination_scene_name = "MainMenu"
 
 [node name="Character" parent="." unique_id=749380958 instance=ExtResource("7_glhv4")]
 position = Vector2(540, 377)
