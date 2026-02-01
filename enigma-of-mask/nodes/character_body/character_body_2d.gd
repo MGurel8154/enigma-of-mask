@@ -88,8 +88,8 @@ func _input(event: InputEvent) -> void:
         change_to_mask(masks.NO_MASK)
 
 
-func change_to_mask(mask: masks):
-    if mask_timeout:
+func change_to_mask(mask: masks, do_timeout: bool = true):
+    if mask_timeout and do_timeout:
         return
     
     if mask == masks.NO_MASK:

@@ -1,0 +1,31 @@
+[gd_scene format=3 uid="uid://8a7o22qpvenr"]
+
+[ext_resource type="Script" uid="uid://b2yxoq6u2v6ql" path="res://nodes/oparlor/speaker.gd" id="1_hys7h"]
+[ext_resource type="Texture2D" uid="uid://j533sbbcpdd7" path="res://platformer item pack 1/Speaker.png" id="2_4ex1x"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_hys7h"]
+size = Vector2(20, 98)
+
+[node name="Speaker" type="Node2D" unique_id=360665340]
+script = ExtResource("1_hys7h")
+
+[node name="StaticBody2D" type="StaticBody2D" parent="." unique_id=1876198222]
+position = Vector2(0, -28)
+
+[node name="Sprite2D" type="Sprite2D" parent="StaticBody2D" unique_id=756589877]
+texture = ExtResource("2_4ex1x")
+region_enabled = true
+region_rect = Rect2(90.20605, 38.790997, 51.481087, 57.150616)
+
+[node name="CollisionPolygon2D" type="CollisionPolygon2D" parent="StaticBody2D" unique_id=372422846]
+position = Vector2(1, 2)
+polygon = PackedVector2Array(22, -5, 22, 26, -24, 26, -23, -4, -19, -8, -17, -8, -17, -26, -11, -30, 10, -30, 15, -26, 15, -8, 18, -8)
+
+[node name="Area2D" type="Area2D" parent="." unique_id=946070819]
+position = Vector2(-141, -49)
+collision_mask = 128
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D" unique_id=363878365]
+shape = SubResource("RectangleShape2D_hys7h")
+
+[connection signal="body_entered" from="Area2D" to="." method="_on_area_2d_body_entered"]

@@ -9,6 +9,7 @@
 [ext_resource type="PackedScene" uid="uid://c45icbahdwmi6" path="res://nodes/satır/Satir.tscn" id="7_fws66"]
 [ext_resource type="PackedScene" uid="uid://jj6nw55m7kk2" path="res://nodes/guard/guard.tscn" id="8_hh0fu"]
 [ext_resource type="PackedScene" uid="uid://dpikbiksjp140" path="res://scenes/UI/HUD/Hud.tscn" id="9_dubn7"]
+[ext_resource type="PackedScene" uid="uid://8a7o22qpvenr" path="res://nodes/oparlor/speaker.tscn" id="10_dubn7"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_17her"]
 size = Vector2(54, 22)
@@ -77,3 +78,8 @@ force = Vector2(100, -300)
 [node name="Character" parent="." unique_id=1961648098 instance=ExtResource("1_rnjyy")]
 position = Vector2(969, 192.00002)
 cam_zoom = 5
+
+[node name="Speaker" parent="." unique_id=360665340 instance=ExtResource("10_dubn7")]
+position = Vector2(843, 222)
+
+[editable path="Speaker"]
