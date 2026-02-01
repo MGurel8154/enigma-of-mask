@@ -366,7 +366,6 @@ size_flags_horizontal = 4
 size_flags_vertical = 4
 
 [node name="MaskTimeout" type="Timer" parent="." unique_id=1844980720]
-wait_time = 2.0
 one_shot = true
 
 [node name="CanControlTimeout" type="Timer" parent="." unique_id=1978342312]

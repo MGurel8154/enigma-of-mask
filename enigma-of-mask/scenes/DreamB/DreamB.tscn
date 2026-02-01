@@ -1,0 +1,294 @@
+[gd_scene format=3 uid="uid://dst1kealhfofw"]
+
+[ext_resource type="Script" uid="uid://dx5irtmbupsc4" path="res://scenes/DreamB/dream_b.gd" id="1_oxpgx"]
+[ext_resource type="Texture2D" uid="uid://bkpqds85qd32s" path="res://1 2 3/Second_Concert.png" id="2_juytl"]
+[ext_resource type="Script" uid="uid://bxup4jpls6co2" path="res://scenes/PresentingA/animated_sprite_2d.gd" id="3_nvmu0"]
+[ext_resource type="Texture2D" uid="uid://73odbiron2xi" path="res://1 2 3/Maskedmanisfdup.png" id="4_pt83b"]
+[ext_resource type="PackedScene" uid="uid://t5ffknvt7e24" path="res://nodes/character_body/character_body_2d.tscn" id="5_f7rhk"]
+[ext_resource type="Shader" uid="uid://bkqp30vowwktk" path="res://shaders/crt_vhs.gdshader" id="6_pyqgy"]
+[ext_resource type="AudioStream" uid="uid://q2f8t33fjh3" path="res://music/breakkk.mp3" id="7_juytl"]
+[ext_resource type="FontFile" uid="uid://c2431exmqsntj" path="res://THEBOLDFONT-FREEVERSION.ttf" id="8_juytl"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_3xhpp"]
+atlas = ExtResource("2_juytl")
+region = Rect2(0, 0, 128, 128)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_2wkvi"]
+atlas = ExtResource("2_juytl")
+region = Rect2(128, 0, 128, 128)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_fk6ju"]
+atlas = ExtResource("2_juytl")
+region = Rect2(256, 0, 128, 128)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_wmhum"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_3xhpp")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_2wkvi")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_fk6ju")
+}],
+"loop": true,
+"name": &"default",
+"speed": 5.0
+}]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_fsmxy"]
+atlas = ExtResource("4_pt83b")
+region = Rect2(0, 0, 128, 128)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_f7q2a"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_fsmxy")
+}],
+"loop": true,
+"name": &"default",
+"speed": 5.0
+}]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_ynpp1"]
+shader = ExtResource("6_pyqgy")
+shader_parameter/brightness = 1.02
+shader_parameter/contrast = 1.08
+shader_parameter/saturation = 1.1
+shader_parameter/gamma = 1.05
+shader_parameter/curvature = 0.10000000475
+shader_parameter/corner_soften = 0.06
+shader_parameter/vignette = 0.38
+shader_parameter/scanline_strength = 0.95
+shader_parameter/scanline_density = 1.590000051775
+shader_parameter/interlace_strength = 0.2
+shader_parameter/mask_strength = 0.22
+shader_parameter/mask_scale = 0.5
+shader_parameter/chroma_offset_px = 6.0
+shader_parameter/luma_smear_px = 2.06000009785
+shader_parameter/jitter_px = 3.62400017214
+shader_parameter/wobble_px = 0.666000031635
+shader_parameter/tape_noise = 0.374000017765
+shader_parameter/tape_lines = 0.3190000151525
+shader_parameter/roll_speed = 0.1
+shader_parameter/roll_strength = 0.15
+shader_parameter/glow_strength = 1.1670000554325
+shader_parameter/glow_threshold = 0.5050000239875
+
+[sub_resource type="LabelSettings" id="LabelSettings_py7nu"]
+font = ExtResource("8_juytl")
+font_size = 44
+shadow_size = 12
+shadow_color = Color(0.79238486, 0, 0.3961747, 1)
+
+[sub_resource type="Animation" id="Animation_mw7tt"]
+length = 0.001
+tracks/0/type = "bezier"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:modulate:r")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"handle_modes": PackedInt32Array(0),
+"points": PackedFloat32Array(1, -0.25, 0, 0.25, 0),
+"times": PackedFloat32Array(0)
+}
+tracks/1/type = "bezier"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath(".:modulate:g")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"handle_modes": PackedInt32Array(0),
+"points": PackedFloat32Array(1, -0.25, 0, 0.25, 0),
+"times": PackedFloat32Array(0)
+}
+tracks/2/type = "bezier"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath(".:modulate:b")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"handle_modes": PackedInt32Array(0),
+"points": PackedFloat32Array(1, -0.25, 0, 0.25, 0),
+"times": PackedFloat32Array(0)
+}
+tracks/3/type = "bezier"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath(".:modulate:a")
+tracks/3/interp = 1
+tracks/3/loop_wrap = true
+tracks/3/keys = {
+"handle_modes": PackedInt32Array(0),
+"points": PackedFloat32Array(1, -0.25, 0, 0.25, 0),
+"times": PackedFloat32Array(0)
+}
+
+[sub_resource type="Animation" id="Animation_5cjxi"]
+resource_name = "fade_in"
+tracks/0/type = "bezier"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:modulate:r")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"handle_modes": PackedInt32Array(0, 2),
+"points": PackedFloat32Array(1, -0.25, 0, 0.25, 0, 1, -0.16666667, 0, 0, 0),
+"times": PackedFloat32Array(0, 1)
+}
+tracks/1/type = "bezier"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath(".:modulate:g")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"handle_modes": PackedInt32Array(0, 2),
+"points": PackedFloat32Array(1, -0.25, 0, 0.25, 0, 1, -0.16666667, 0, 0, 0),
+"times": PackedFloat32Array(0, 1)
+}
+tracks/2/type = "bezier"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath(".:modulate:b")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"handle_modes": PackedInt32Array(0, 2),
+"points": PackedFloat32Array(1, -0.25, 0, 0.25, 0, 1, -0.16666667, 0, 0, 0),
+"times": PackedFloat32Array(0, 1)
+}
+tracks/3/type = "bezier"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath(".:modulate:a")
+tracks/3/interp = 1
+tracks/3/loop_wrap = true
+tracks/3/keys = {
+"handle_modes": PackedInt32Array(0, 2),
+"points": PackedFloat32Array(1, -0.25, 0, 0.25, 0, 0, -0.16666667, 0, 0, 0),
+"times": PackedFloat32Array(0, 1)
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_oxpgx"]
+_data = {
+&"RESET": SubResource("Animation_mw7tt"),
+&"fade_in": SubResource("Animation_5cjxi")
+}
+
+[node name="DreamB" type="Node2D" unique_id=1942246916]
+script = ExtResource("1_oxpgx")
+
+[node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=994219300]
+layer = -10
+
+[node name="ColorRect" type="ColorRect" parent="CanvasLayer" unique_id=661862332]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.3609861, 0, 0.094806544, 1)
+metadata/_edit_use_anchors_ = true
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=2131704522]
+position = Vector2(960, 540)
+scale = Vector2(7, 7)
+sprite_frames = SubResource("SpriteFrames_wmhum")
+speed_scale = 0.1
+script = ExtResource("3_nvmu0")
+frame_count = 3
+loop_count = 50000
+frame_durations = Dictionary[int, float]({
+0: 0.3,
+1: 0.2,
+2: 0.2
+})
+
+[node name="AnimatedSprite2D2" type="AnimatedSprite2D" parent="." unique_id=1106762068]
+visible = false
+position = Vector2(960, 540)
+scale = Vector2(7, 7)
+sprite_frames = SubResource("SpriteFrames_f7q2a")
+speed_scale = 0.1
+script = ExtResource("3_nvmu0")
+frame_count = 4
+loop_count = 50
+frame_durations = Dictionary[int, float]({
+0: 50.0
+})
+
+[node name="Ground" type="StaticBody2D" parent="." unique_id=2024717691]
+position = Vector2(559, 228.00002)
+scale = Vector2(19.9381, 0.5546846)
+collision_mask = 128
+metadata/_edit_group_ = true
+
+[node name="CollisionPolygon2D" type="CollisionPolygon2D" parent="Ground" unique_id=987736344]
+build_mode = 1
+polygon = PackedVector2Array(-2.3071404, 448.90375, 1.3541908, 497.58008, 5.2663, 549.86206, 9.880581, 564.28467, 19.510384, 575.1016, 32.29997, 560.679, 41.779305, 450.7066, 41.779305, 450.7066, 42.631943, 436.284, 42.631943, -248.79005, -2.4576073, -241.57875)
+
+[node name="shader" type="CanvasLayer" parent="." unique_id=982409716]
+
+[node name="ColorRect" type="ColorRect" parent="shader" unique_id=249527099]
+material = SubResource("ShaderMaterial_ynpp1")
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+metadata/_edit_use_anchors_ = true
+
+[node name="MusicPlayer" type="AudioStreamPlayer" parent="." unique_id=1162461004]
+stream = ExtResource("7_juytl")
+autoplay = true
+bus = &"Music"
+
+[node name="Breakk" type="Label" parent="." unique_id=667523817]
+offset_left = 615.0
+offset_top = 449.0
+offset_right = 947.0
+offset_bottom = 510.0
+text = "BREAKk!"
+label_settings = SubResource("LabelSettings_py7nu")
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="QuitLabel" type="Label" parent="." unique_id=1415453665]
+visible = false
+offset_left = 1025.0
+offset_top = 446.0
+offset_right = 1357.0
+offset_bottom = 507.0
+text = "PRESS Q TO QUIT"
+label_settings = SubResource("LabelSettings_py7nu")
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Character" parent="." unique_id=749380958 instance=ExtResource("5_f7rhk")]
+position = Vector2(565, 455.00003)
+cam_zoom = 2
+
+[node name="CanvasLayer2" type="CanvasLayer" parent="." unique_id=1060721048]
+visible = false
+
+[node name="ColorRect" type="ColorRect" parent="CanvasLayer2" unique_id=161705411]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0, 0, 0, 1)
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="CanvasLayer2" unique_id=608054932]
+root_node = NodePath("../ColorRect")
+libraries/ = SubResource("AnimationLibrary_oxpgx")
+speed_scale = 0.8

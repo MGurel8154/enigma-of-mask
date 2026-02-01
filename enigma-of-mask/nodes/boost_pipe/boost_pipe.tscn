@@ -103,5 +103,6 @@ autoplay = true
 max_distance = 400.0
 attenuation = 2.2191393
 panning_strength = 3.0
+bus = &"FX"
 
 [connection signal="body_entered" from="BoostArea" to="." method="_on_boost_area_body_entered"]

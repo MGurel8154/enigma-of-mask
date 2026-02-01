@@ -4,11 +4,13 @@ var scene_dictionary = {
     "MainMenu": "res://scenes/UI/MainMenu/MainMenu.tscn", 
     "PresentingA": "res://scenes/PresentingA/PresentingA.tscn", 
     "BedroomA": "res://scenes/BedroomA/BedroomA.tscn",
+    "BedroomA_2": "res://scenes/BedroomA/BedroomA_2.tscn",
     "DreamA": "res://scenes/DreamA/DreamA.tscn",
     "DreamALevel1": "res://scenes/DreamALevel/DreamALevel1.tscn",
     "DreamALevel2": "res://scenes/DreamALevel/DreamALevel2.tscn",
     "DreamALevel3": "res://scenes/DreamALevel/DreamALevel3.tscn",
     "DreamALevel4": "res://scenes/DreamALevel/DreamALevel4.tscn",
+    "DreamB": "res://scenes/DreamB/DreamB.tscn",
     "Node2D": "res://scenes/node_2d.tscn", 
 }
 
