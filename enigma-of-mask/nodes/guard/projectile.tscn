@@ -1,10 +1,17 @@
 [gd_scene format=3 uid="uid://clq3iwcxbtpt"]
 
+[ext_resource type="Script" uid="uid://3kmbqfbgkrys" path="res://nodes/guard/projectile.gd" id="1_l31ix"]
 [ext_resource type="Texture2D" uid="uid://ddsihaneuwxj8" path="res://platformer item pack 1/sushi.png" id="1_yok6j"]
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_yok6j"]
 
 [node name="Projectile" type="RigidBody2D" unique_id=216021496]
+collision_layer = 195
+collision_mask = 195
+continuous_cd = 1
+contact_monitor = true
+max_contacts_reported = 1
+script = ExtResource("1_l31ix")
 
 [node name="Sprite2D" type="Sprite2D" parent="." unique_id=1156493444]
 scale = Vector2(0.5, 0.5)
@@ -13,3 +20,5 @@ texture = ExtResource("1_yok6j")
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=740106719]
 position = Vector2(-8, 5)
 shape = SubResource("CircleShape2D_yok6j")
+
+[connection signal="body_entered" from="." to="." method="_on_body_entered"]

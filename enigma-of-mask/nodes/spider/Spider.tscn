@@ -1,20 +1,43 @@
 [gd_scene format=3 uid="uid://c5qvs1giwbjcn"]
 
 [ext_resource type="Script" uid="uid://c3r5yimg4anq1" path="res://nodes/spider/path_follow_2d.gd" id="1_hdm4y"]
+[ext_resource type="Texture2D" uid="uid://cfcplssud1q58" path="res://crowd + spider animasyon/spider-Sheet.png" id="2_t453m"]
 
 [sub_resource type="Curve2D" id="Curve2D_3suwb"]
 _data = {
-"points": PackedVector2Array(0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 144, 0)
+"points": PackedVector2Array(0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 46, -2, 0, 0, 0, 0, 144, 0)
 }
-point_count = 2
+point_count = 3
 
 [sub_resource type="SphereMesh" id="SphereMesh_hdm4y"]
 
+[sub_resource type="AtlasTexture" id="AtlasTexture_sk4qr"]
+atlas = ExtResource("2_t453m")
+region = Rect2(0, 0, 128, 128)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_i0b0d"]
+atlas = ExtResource("2_t453m")
+region = Rect2(128, 0, 128, 128)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_a1kgk"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_sk4qr")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_i0b0d")
+}],
+"loop": true,
+"name": &"default",
+"speed": 5.0
+}]
+
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_hdm4y"]
-size = Vector2(14, 6.414694)
+size = Vector2(19.17486, 6.414695)
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_frs25"]
-radius = 9.5
+radius = 13.571428
 
 [node name="Spider" type="Path2D" unique_id=2090633716]
 curve = SubResource("Curve2D_3suwb")
@@ -29,16 +52,21 @@ speed = 50.0
 safe_margin = 0.001
 
 [node name="MeshInstance2D" type="MeshInstance2D" parent="PathFollow2D/CharacterBody2D" unique_id=777951707]
+visible = false
 modulate = Color(0.20154047, 0.2221922, 0.24564403, 1)
 scale = Vector2(26.2, 26.2)
 mesh = SubResource("SphereMesh_hdm4y")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="PathFollow2D/CharacterBody2D" unique_id=422612129]
+sprite_frames = SubResource("SpriteFrames_a1kgk")
+autoplay = "default"
 
 [node name="deathable" type="Area2D" parent="PathFollow2D/CharacterBody2D" unique_id=167490234]
 collision_layer = 0
 collision_mask = 128
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="PathFollow2D/CharacterBody2D/deathable" unique_id=1592833854]
-position = Vector2(0, -16)
+position = Vector2(-7.5000005, -11)
 scale = Vector2(1.4080937, -0.31178424)
 shape = SubResource("RectangleShape2D_hdm4y")
 
@@ -47,6 +75,7 @@ collision_layer = 0
 collision_mask = 128
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="PathFollow2D/CharacterBody2D/killable" unique_id=1362154337]
+position = Vector2(-6.9999995, 9.999999)
 scale = Vector2(1.4, 1.4)
 shape = SubResource("CircleShape2D_frs25")
 

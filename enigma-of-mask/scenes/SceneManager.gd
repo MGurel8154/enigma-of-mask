@@ -6,6 +6,7 @@ var scene_dictionary = {
     "BedroomA": "res://scenes/BedroomA/BedroomA.tscn",
     "DreamA": "res://scenes/DreamA/DreamA.tscn",
     "DreamALevel1": "res://scenes/DreamALevel/DreamALevel1.tscn",
+    "DreamALevel2": "res://scenes/DreamALevel/DreamALevel2.tscn",
     "Node2D": "res://scenes/node_2d.tscn", 
 }
 

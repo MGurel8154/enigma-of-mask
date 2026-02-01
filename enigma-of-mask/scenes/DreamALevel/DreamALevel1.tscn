@@ -48,7 +48,7 @@ anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
-color = Color(0, 0, 0, 1)
+color = Color(0.12298488, 0.12298488, 0.12298488, 1)
 metadata/_edit_use_anchors_ = true
 
 [node name="Ground" type="StaticBody2D" parent="." unique_id=1566421379]
@@ -107,7 +107,7 @@ position = Vector2(562, 421)
 
 [node name="Door" parent="." unique_id=43146195 instance=ExtResource("6_25g1t")]
 position = Vector2(639, -56)
-destination_scene_name = "MainMenu"
+destination_scene_name = "DreamALevel2"
 
 [node name="Character" parent="." unique_id=749380958 instance=ExtResource("7_glhv4")]
 position = Vector2(540, 377)

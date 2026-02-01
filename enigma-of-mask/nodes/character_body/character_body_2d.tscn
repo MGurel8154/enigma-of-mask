@@ -316,13 +316,15 @@ animations = [{
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_6ma1m"]
 shader = ExtResource("13_j0w2u")
-shader_parameter/outerRadius = 0.5830000276925
+shader_parameter/outerRadius = 0.78000003705
 shader_parameter/MainAlpha = 0.4870000231325
 
 [node name="CharacterBody2D" type="CharacterBody2D" unique_id=749380958]
+position = Vector2(-1, 0)
 scale = Vector2(0.52000123, 0.60000026)
-collision_layer = 128
-floor_max_angle = 1.0471976
+collision_layer = 192
+collision_mask = 3
+platform_floor_layers = 4294967293
 script = ExtResource("1_yuc7q")
 metadata/_edit_group_ = true
 
@@ -366,3 +368,6 @@ size_flags_vertical = 4
 [node name="MaskTimeout" type="Timer" parent="." unique_id=1844980720]
 wait_time = 2.0
 one_shot = true
+
+[node name="CanControlTimeout" type="Timer" parent="." unique_id=1978342312]
+wait_time = 0.5

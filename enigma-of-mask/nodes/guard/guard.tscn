@@ -21,6 +21,7 @@ position = Vector2(-11.5, 8.5)
 shape = SubResource("RectangleShape2D_8k38m")
 
 [node name="ThrowTimer" type="Timer" parent="." unique_id=873543641]
+wait_time = 3.0
 autostart = true
 
 [connection signal="timeout" from="ThrowTimer" to="." method="_on_throw_timer_timeout"]
