@@ -1,0 +1,11 @@
+[gd_resource type="Theme" format=3 uid="uid://cw2qv4pmir4hq"]
+
+[ext_resource type="FontFile" uid="uid://c2431exmqsntj" path="res://THEBOLDFONT-FREEVERSION.ttf" id="1_amlv4"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_7a7yn"]
+bg_color = Color(0.11710929, 0.117109336, 0.11710923, 1)
+
+[resource]
+Button/font_sizes/font_size = 64
+Button/fonts/font = ExtResource("1_amlv4")
+Button/styles/normal = SubResource("StyleBoxFlat_7a7yn")

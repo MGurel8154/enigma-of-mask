@@ -3,20 +3,66 @@
 [ext_resource type="Script" uid="uid://cdrxuivnxu2qb" path="res://scenes/UI/MainMenu/MainMenu.gd" id="1_3h7gc"]
 [ext_resource type="PackedScene" uid="uid://dltu35iqvehah" path="res://scenes/UI/MainMenu/Menu.tscn" id="1_58fj5"]
 [ext_resource type="PackedScene" uid="uid://dfr1gql3n68yf" path="res://scenes/UI/MainMenu/Settings.tscn" id="2_3h7gc"]
+[ext_resource type="Texture2D" uid="uid://bfeivd7aetvjs" path="res://1 2 3/main_menu.png" id="2_c5d1r"]
 [ext_resource type="AudioStream" uid="uid://bdctvh2vphr5f" path="res://music/main_menu.mp3" id="4_4vh8y"]
+[ext_resource type="Shader" uid="uid://bkqp30vowwktk" path="res://shaders/crt_vhs.gdshader" id="7_2k5xk"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_3jr1i"]
+shader = ExtResource("7_2k5xk")
+shader_parameter/brightness = 1.02
+shader_parameter/contrast = 1.08
+shader_parameter/saturation = 1.1
+shader_parameter/gamma = 1.05
+shader_parameter/curvature = 0.10000000475
+shader_parameter/corner_soften = 0.06
+shader_parameter/vignette = 0.38
+shader_parameter/scanline_strength = 0.95
+shader_parameter/scanline_density = 1.15
+shader_parameter/interlace_strength = 0.2
+shader_parameter/mask_strength = 0.22
+shader_parameter/mask_scale = 1.0
+shader_parameter/chroma_offset_px = 1.6
+shader_parameter/luma_smear_px = 2.2
+shader_parameter/jitter_px = 1.8
+shader_parameter/wobble_px = 1.5
+shader_parameter/tape_noise = 0.22
+shader_parameter/tape_lines = 0.35
+shader_parameter/roll_speed = 0.1
+shader_parameter/roll_strength = 0.15
+shader_parameter/glow_strength = 0.25
+shader_parameter/glow_threshold = 0.5050000239875
 
 [node name="MainMenu" type="Node2D" unique_id=673380150]
 script = ExtResource("1_3h7gc")
-
-[node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=1492323441]
-
-[node name="Settings" parent="CanvasLayer" unique_id=1242411927 instance=ExtResource("2_3h7gc")]
-visible = false
-
-[node name="Menu" parent="CanvasLayer" unique_id=1379676719 instance=ExtResource("1_58fj5")]
 
 [node name="AudioStreamPlayer" type="AudioStreamPlayer" parent="." unique_id=1066209570]
 stream = ExtResource("4_4vh8y")
 autoplay = true
 bus = &"Music"
 parameters/looping = false
+
+[node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=1492323441]
+
+[node name="TextureRect" type="TextureRect" parent="CanvasLayer" unique_id=544964849]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("2_c5d1r")
+
+[node name="Settings" parent="CanvasLayer" unique_id=1242411927 instance=ExtResource("2_3h7gc")]
+visible = false
+
+[node name="Menu" parent="CanvasLayer" unique_id=1379676719 instance=ExtResource("1_58fj5")]
+
+[node name="shader" type="CanvasLayer" parent="." unique_id=1535088681]
+
+[node name="ColorRect" type="ColorRect" parent="shader" unique_id=649777059]
+material = SubResource("ShaderMaterial_3jr1i")
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
