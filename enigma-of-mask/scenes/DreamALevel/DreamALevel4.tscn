@@ -1,4 +1,4 @@
-[gd_scene format=3 uid="uid://bn1lxu4u24pl3"]
+[gd_scene format=3 uid="uid://c3sknlxl4pwvw"]
 
 [ext_resource type="Script" uid="uid://dcvusqpu503be" path="res://scenes/DreamALevel/dream_a_level_3.gd" id="1_mubac"]
 [ext_resource type="Script" uid="uid://dbiu46ad1h1pw" path="res://scenes/death_space.gd" id="2_fs5x0"]
@@ -156,7 +156,7 @@ position = Vector2(388, 886)
 
 [node name="Door" parent="." unique_id=43146195 instance=ExtResource("6_7abh3")]
 position = Vector2(371, 857)
-destination_scene_name = "MainMenu"
+destination_scene_name = "DreamB"
 
 [node name="BoostPipe" parent="." unique_id=417493818 instance=ExtResource("7_sfopp")]
 position = Vector2(655, 381)

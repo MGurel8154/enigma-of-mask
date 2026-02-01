@@ -101,7 +101,7 @@ position = Vector2(566, 410)
 
 [node name="Door" parent="." unique_id=43146195 instance=ExtResource("9_jlwnl")]
 position = Vector2(2708, 714)
-destination_scene_name = "MainMenu"
+destination_scene_name = "DreamALevel4"
 
 [node name="BoostPipe" parent="." unique_id=417493818 instance=ExtResource("8_bywae")]
 position = Vector2(665, 406)

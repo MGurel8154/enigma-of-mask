@@ -213,6 +213,7 @@ grow_vertical = 2
 
 [node name="KnifeSound" type="AudioStreamPlayer" parent="." unique_id=1508143973]
 stream = ExtResource("6_mw7tt")
+volume_db = 5.0
 
 [node name="CanvasLayer2" type="CanvasLayer" parent="." unique_id=1855744635]
 

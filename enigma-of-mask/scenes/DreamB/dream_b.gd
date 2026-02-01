@@ -6,6 +6,7 @@ var on_phase_2 = false
 
 func _ready():
     $CanvasLayer2/AnimationPlayer.play("fade_in")
+    Music.stop()
 
     character_camera.random_strength = 5
     character_camera.shake_camera.emit(true)
