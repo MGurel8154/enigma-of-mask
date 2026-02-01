@@ -15,7 +15,7 @@ var active_scene = null
 func _ready():
     active_scene = get_tree().root.get_child(-1)
     if active_scene.name == "Game":
-        goto_scene("main_menu")
+        goto_scene("MainMenu")
     else:
         StateMachine.current_flow_index = StateMachine.game_flow.find(name)
 
