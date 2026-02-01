@@ -9,8 +9,8 @@
 [ext_resource type="PackedScene" uid="uid://t5ffknvt7e24" path="res://nodes/character_body/character_body_2d.tscn" id="7_glhv4"]
 [ext_resource type="Shader" uid="uid://bkqp30vowwktk" path="res://shaders/crt_vhs.gdshader" id="8_0rm4a"]
 
-[sub_resource type="RectangleShape2D" id="RectangleShape2D_csm83"]
-size = Vector2(5983, 163)
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_lr8qw"]
+size = Vector2(13052, 175)
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_rddvt"]
 shader = ExtResource("8_0rm4a")
@@ -58,14 +58,31 @@ collision_mask = 128
 position = Vector2(-49.43, 0)
 polygon = PackedVector2Array(845, 293, 846, 286, 851, 280, 862, 272, 887, 267, 897, 265, 901, 254, 922, 238, 937, 241, 946, 244, 949, 248, 1013, 200, 1019, 207, 953, 255, 850, 327, 847, 318, 845, 299)
 
-[node name="Death" type="Area2D" parent="." unique_id=1819142236]
+[node name="Death" type="Area2D" parent="." unique_id=593223367]
 collision_layer = 0
 collision_mask = 128
 script = ExtResource("1_lr8qw")
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="Death" unique_id=1571924426]
-position = Vector2(1021.5, 982.5)
-shape = SubResource("RectangleShape2D_csm83")
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Death" unique_id=708790119]
+position = Vector2(1850, 988.5)
+shape = SubResource("RectangleShape2D_lr8qw")
+
+[node name="CollisionShape2D4" type="CollisionShape2D" parent="Death" unique_id=1231640106]
+position = Vector2(1850, -3784)
+shape = SubResource("RectangleShape2D_lr8qw")
+
+[node name="CollisionShape2D2" type="CollisionShape2D" parent="Death" unique_id=859610858]
+position = Vector2(-3709, 988.5)
+rotation = 1.5707964
+shape = SubResource("RectangleShape2D_lr8qw")
+
+[node name="CollisionShape2D3" type="CollisionShape2D" parent="Death" unique_id=1393103626]
+position = Vector2(6702, 988.5)
+rotation = 1.5707964
+shape = SubResource("RectangleShape2D_lr8qw")
+
+[node name="Door" parent="Death" unique_id=43146195 instance=ExtResource("6_25g1t")]
+position = Vector2(2708, 714)
 
 [node name="BoostPipe" parent="." unique_id=417493818 instance=ExtResource("2_613ey")]
 position = Vector2(687, 419)
@@ -105,7 +122,7 @@ position = Vector2(685, -27)
 [node name="Dogramatahtasi4" parent="." unique_id=923643031 instance=ExtResource("5_wyho4")]
 position = Vector2(562, 421)
 
-[node name="Door" parent="." unique_id=43146195 instance=ExtResource("6_25g1t")]
+[node name="Door" parent="." unique_id=958165204 instance=ExtResource("6_25g1t")]
 position = Vector2(639, -56)
 destination_scene_name = "DreamALevel2"
 

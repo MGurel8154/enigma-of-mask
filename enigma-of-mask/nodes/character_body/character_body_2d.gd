@@ -75,7 +75,7 @@ func _physics_process(delta: float) -> void:
         if can_control:
             velocity.x = move_toward(velocity.x, 0, SPEED)
         else: 
-            velocity.x = move_toward(velocity.x, 0, 2)
+            velocity.x = move_toward(velocity.x, 0, 10)
 
         if is_on_floor():
             animated_sprite.play(mask_names[current_mask] + "_idle")

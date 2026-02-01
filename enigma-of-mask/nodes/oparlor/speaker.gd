@@ -42,8 +42,9 @@ func _draw():
 
 
 func _on_area_2d_body_entered(body: Node2D) -> void:
-    triggered = true
-    is_active = true
-    await get_tree().create_timer(1).timeout
-    body.change_to_mask(body.masks.NO_MASK, false)
-    body.camera.shake_camera.emit(false)
+    if body.name == "Character":
+        triggered = true
+        is_active = true
+        await get_tree().create_timer(1).timeout
+        body.change_to_mask(body.masks.NO_MASK, false)
+        body.camera.shake_camera.emit(false)

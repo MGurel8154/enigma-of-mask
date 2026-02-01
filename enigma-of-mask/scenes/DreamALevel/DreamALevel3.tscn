@@ -8,11 +8,13 @@
 [ext_resource type="PackedScene" uid="uid://c5qvs1giwbjcn" path="res://nodes/spider/Spider.tscn" id="6_c1ooc"]
 [ext_resource type="PackedScene" uid="uid://c45icbahdwmi6" path="res://nodes/satır/Satir.tscn" id="7_nlkjk"]
 [ext_resource type="PackedScene" uid="uid://c4uret1vcw8sh" path="res://nodes/boost_pipe/boost_pipe.tscn" id="8_bywae"]
+[ext_resource type="PackedScene" uid="uid://bjh60874ikjp2" path="res://nodes/door/door.tscn" id="9_jlwnl"]
 [ext_resource type="PackedScene" uid="uid://t5ffknvt7e24" path="res://nodes/character_body/character_body_2d.tscn" id="10_fc4a1"]
 [ext_resource type="Shader" uid="uid://bkqp30vowwktk" path="res://shaders/crt_vhs.gdshader" id="11_2i48m"]
+[ext_resource type="PackedScene" uid="uid://8a7o22qpvenr" path="res://nodes/oparlor/speaker.tscn" id="11_xmasc"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_csm83"]
-size = Vector2(5983, 163)
+size = Vector2(13052, 175)
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_rddvt"]
 shader = ExtResource("11_2i48m")
@@ -63,7 +65,21 @@ collision_mask = 128
 script = ExtResource("1_xmasc")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Death" unique_id=1571924426]
-position = Vector2(1021.5, 982.5)
+position = Vector2(1850, 988.5)
+shape = SubResource("RectangleShape2D_csm83")
+
+[node name="CollisionShape2D4" type="CollisionShape2D" parent="Death" unique_id=1058886248]
+position = Vector2(1850, -3784)
+shape = SubResource("RectangleShape2D_csm83")
+
+[node name="CollisionShape2D2" type="CollisionShape2D" parent="Death" unique_id=657952179]
+position = Vector2(-3709, 988.5)
+rotation = 1.5707964
+shape = SubResource("RectangleShape2D_csm83")
+
+[node name="CollisionShape2D3" type="CollisionShape2D" parent="Death" unique_id=371277104]
+position = Vector2(6702, 988.5)
+rotation = 1.5707964
 shape = SubResource("RectangleShape2D_csm83")
 
 [node name="Hud" parent="." unique_id=409540075 instance=ExtResource("2_ophjb")]
@@ -80,6 +96,10 @@ grow_vertical = 2
 
 [node name="Dogramatahtasi" parent="." unique_id=1102712103 instance=ExtResource("3_44yy4")]
 position = Vector2(566, 410)
+
+[node name="Door" parent="." unique_id=43146195 instance=ExtResource("9_jlwnl")]
+position = Vector2(2708, 714)
+destination_scene_name = "MainMenu"
 
 [node name="BoostPipe" parent="." unique_id=417493818 instance=ExtResource("8_bywae")]
 position = Vector2(665, 406)
@@ -102,7 +122,7 @@ position = Vector2(1370, 177)
 force = Vector2(0, -500)
 
 [node name="BoostPipe6" parent="." unique_id=1243999317 instance=ExtResource("8_bywae")]
-position = Vector2(1544, 522)
+position = Vector2(1514, 522)
 force = Vector2(0, -500)
 
 [node name="Dogramatahtasi2" parent="." unique_id=1672653016 instance=ExtResource("3_44yy4")]
@@ -164,6 +184,24 @@ position = Vector2(1961, 743)
 [node name="Dogramatahtasi33" parent="." unique_id=1809394201 instance=ExtResource("3_44yy4")]
 position = Vector2(2069, 743)
 
+[node name="Dogramatahtasi38" parent="." unique_id=1566683000 instance=ExtResource("3_44yy4")]
+position = Vector2(2178, 743)
+
+[node name="Dogramatahtasi39" parent="." unique_id=1091909068 instance=ExtResource("3_44yy4")]
+position = Vector2(2289, 743)
+
+[node name="Dogramatahtasi34" parent="." unique_id=2039151822 instance=ExtResource("3_44yy4")]
+position = Vector2(2399, 743)
+
+[node name="Dogramatahtasi35" parent="." unique_id=1848541225 instance=ExtResource("3_44yy4")]
+position = Vector2(2507, 743)
+
+[node name="Dogramatahtasi36" parent="." unique_id=657550987 instance=ExtResource("3_44yy4")]
+position = Vector2(2614, 743)
+
+[node name="Dogramatahtasi37" parent="." unique_id=1412320049 instance=ExtResource("3_44yy4")]
+position = Vector2(2724, 743)
+
 [node name="Dogramatahtasi27" parent="." unique_id=1187974660 instance=ExtResource("3_44yy4")]
 position = Vector2(1592, 548)
 
@@ -220,7 +258,11 @@ position = Vector2(1341, 314)
 scale = Vector2(0.5265903, 0.5265903)
 
 [node name="Spider2" parent="." unique_id=1237260881 instance=ExtResource("6_c1ooc")]
-position = Vector2(1447, 397)
+position = Vector2(1361, 397)
+
+[node name="Spider4" parent="." unique_id=1946034566 instance=ExtResource("6_c1ooc")]
+position = Vector2(1578, 397)
+rotation = -1.5707964
 
 [node name="Spider3" parent="." unique_id=652672666 instance=ExtResource("6_c1ooc")]
 position = Vector2(1242, 514)
@@ -230,14 +272,22 @@ position = Vector2(1361, 617)
 scale = Vector2(0.3475952, 0.3475952)
 
 [node name="Guard" parent="." unique_id=1140256150 instance=ExtResource("5_ok7uy")]
-position = Vector2(1601, 614)
-force = Vector2(1000, 0)
-
-[node name="Character" parent="." unique_id=749380958 instance=ExtResource("10_fc4a1")]
-position = Vector2(1792.0001, 604)
-floor_snap_length = 0.5
+position = Vector2(1572, 614)
+force = Vector2(600, 0)
 
 [node name="Satir2" parent="." unique_id=651393440 instance=ExtResource("7_nlkjk")]
-position = Vector2(1695, 752)
+position = Vector2(1695, 802)
+
+[node name="Speaker" parent="." unique_id=360665340 instance=ExtResource("11_xmasc")]
+position = Vector2(2382, 736)
+
+[node name="Guard2" parent="." unique_id=1644544229 instance=ExtResource("5_ok7uy")]
+position = Vector2(2608, 701)
+scale = Vector2(-1, 1)
+force = Vector2(-600, -100)
+
+[node name="Character" parent="." unique_id=749380958 instance=ExtResource("10_fc4a1")]
+position = Vector2(564, 382.00003)
+floor_snap_length = 0.5
 
 [connection signal="body_entered" from="Death" to="Death" method="_on_body_entered"]

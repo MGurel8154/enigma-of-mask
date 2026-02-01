@@ -12,9 +12,6 @@
 [ext_resource type="Shader" uid="uid://bkqp30vowwktk" path="res://shaders/crt_vhs.gdshader" id="8_8wd1l"]
 [ext_resource type="PackedScene" uid="uid://c45icbahdwmi6" path="res://nodes/satır/Satir.tscn" id="9_3v2qo"]
 
-[sub_resource type="RectangleShape2D" id="RectangleShape2D_csm83"]
-size = Vector2(5983, 163)
-
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_rddvt"]
 shader = ExtResource("8_8wd1l")
 shader_parameter/brightness = 1.02
@@ -40,6 +37,9 @@ shader_parameter/roll_strength = 0.15
 shader_parameter/glow_strength = 0.25
 shader_parameter/glow_threshold = 0.5050000239875
 
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_ais7m"]
+size = Vector2(13052, 175)
+
 [node name="DreamALevel2" type="Node2D" unique_id=455312894]
 
 [node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=378238363]
@@ -57,15 +57,6 @@ metadata/_edit_use_anchors_ = true
 [node name="Ground" type="StaticBody2D" parent="." unique_id=1566421379]
 collision_layer = 3
 collision_mask = 192
-
-[node name="Death" type="Area2D" parent="." unique_id=1819142236]
-collision_layer = 0
-collision_mask = 128
-script = ExtResource("1_s4lcv")
-
-[node name="CollisionShape2D" type="CollisionShape2D" parent="Death" unique_id=1571924426]
-position = Vector2(1021.5, 982.5)
-shape = SubResource("RectangleShape2D_csm83")
 
 [node name="Hud" parent="." unique_id=409540075 instance=ExtResource("3_wq6ph")]
 
@@ -119,6 +110,10 @@ position = Vector2(1873, 360)
 
 [node name="Dogramatahtasi20" parent="." unique_id=1183784945 instance=ExtResource("5_0csig")]
 position = Vector2(1930, 319)
+rotation = 1.5707964
+
+[node name="Dogramatahtasi22" parent="." unique_id=697915902 instance=ExtResource("5_0csig")]
+position = Vector2(1930, 212)
 rotation = 1.5707964
 
 [node name="Dogramatahtasi7" parent="." unique_id=658163036 instance=ExtResource("5_0csig")]
@@ -180,5 +175,32 @@ anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
+
+[node name="Death" type="Area2D" parent="." unique_id=1874519439]
+collision_layer = 0
+collision_mask = 128
+script = ExtResource("1_s4lcv")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Death" unique_id=1241408462]
+position = Vector2(1850, 988.5)
+shape = SubResource("RectangleShape2D_ais7m")
+
+[node name="CollisionShape2D4" type="CollisionShape2D" parent="Death" unique_id=358156487]
+position = Vector2(1850, -3784)
+shape = SubResource("RectangleShape2D_ais7m")
+
+[node name="CollisionShape2D2" type="CollisionShape2D" parent="Death" unique_id=408041842]
+position = Vector2(-3709, 988.5)
+rotation = 1.5707964
+shape = SubResource("RectangleShape2D_ais7m")
+
+[node name="CollisionShape2D3" type="CollisionShape2D" parent="Death" unique_id=1780720686]
+position = Vector2(6702, 988.5)
+rotation = 1.5707964
+shape = SubResource("RectangleShape2D_ais7m")
+
+[node name="Door" parent="Death" unique_id=927871799 instance=ExtResource("6_50nsi")]
+position = Vector2(2708, 714)
+destination_scene_name = "DreamALevel3"
 
 [connection signal="body_entered" from="Death" to="Death" method="_on_body_entered"]
