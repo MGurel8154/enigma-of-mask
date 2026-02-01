@@ -1,9 +1,16 @@
 [gd_scene format=3 uid="uid://bosp83ew2cj37"]
 
 [ext_resource type="Script" uid="uid://dbiu46ad1h1pw" path="res://scenes/death_space.gd" id="1_s4lcv"]
+[ext_resource type="PackedScene" uid="uid://c4uret1vcw8sh" path="res://nodes/boost_pipe/boost_pipe.tscn" id="2_3v2qo"]
 [ext_resource type="PackedScene" uid="uid://dpikbiksjp140" path="res://scenes/UI/HUD/Hud.tscn" id="3_wq6ph"]
+[ext_resource type="PackedScene" uid="uid://ciosiybhxt41k" path="res://nodes/talking_guy/crowded/crowded_guys.tscn" id="4_wq6ph"]
+[ext_resource type="PackedScene" uid="uid://b2nraph5vj8g3" path="res://nodes/dograma/dogramatahtasi.tscn" id="5_0csig"]
+[ext_resource type="PackedScene" uid="uid://jj6nw55m7kk2" path="res://nodes/guard/guard.tscn" id="5_b5qur"]
+[ext_resource type="PackedScene" uid="uid://bjh60874ikjp2" path="res://nodes/door/door.tscn" id="6_50nsi"]
+[ext_resource type="PackedScene" uid="uid://c5qvs1giwbjcn" path="res://nodes/spider/Spider.tscn" id="7_idk24"]
 [ext_resource type="PackedScene" uid="uid://t5ffknvt7e24" path="res://nodes/character_body/character_body_2d.tscn" id="7_vmb0w"]
 [ext_resource type="Shader" uid="uid://bkqp30vowwktk" path="res://shaders/crt_vhs.gdshader" id="8_8wd1l"]
+[ext_resource type="PackedScene" uid="uid://c45icbahdwmi6" path="res://nodes/satır/Satir.tscn" id="9_3v2qo"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_csm83"]
 size = Vector2(5983, 163)
@@ -33,7 +40,7 @@ shader_parameter/roll_strength = 0.15
 shader_parameter/glow_strength = 0.25
 shader_parameter/glow_threshold = 0.5050000239875
 
-[node name="DreamALevel1" type="Node2D" unique_id=455312894]
+[node name="DreamALevel2" type="Node2D" unique_id=455312894]
 
 [node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=378238363]
 layer = -23
@@ -44,11 +51,12 @@ anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
-color = Color(0, 0, 0, 1)
+color = Color(0.12156863, 0.12156863, 0.12156863, 1)
 metadata/_edit_use_anchors_ = true
 
 [node name="Ground" type="StaticBody2D" parent="." unique_id=1566421379]
-collision_mask = 128
+collision_layer = 3
+collision_mask = 192
 
 [node name="Death" type="Area2D" parent="." unique_id=1819142236]
 collision_layer = 0
@@ -61,8 +69,107 @@ shape = SubResource("RectangleShape2D_csm83")
 
 [node name="Hud" parent="." unique_id=409540075 instance=ExtResource("3_wq6ph")]
 
+[node name="Dogramatahtasi" parent="." unique_id=1102712103 instance=ExtResource("5_0csig")]
+position = Vector2(553, 408)
+
+[node name="Dogramatahtasi2" parent="." unique_id=1399792342 instance=ExtResource("5_0csig")]
+position = Vector2(405, 406)
+
+[node name="Dogramatahtasi4" parent="." unique_id=729708811 instance=ExtResource("5_0csig")]
+position = Vector2(877, 496)
+
+[node name="Dogramatahtasi8" parent="." unique_id=1678605941 instance=ExtResource("5_0csig")]
+position = Vector2(1005, 393)
+
+[node name="Dogramatahtasi5" parent="." unique_id=687447452 instance=ExtResource("5_0csig")]
+position = Vector2(1095, 601)
+
+[node name="Dogramatahtasi6" parent="." unique_id=1233023433 instance=ExtResource("5_0csig")]
+position = Vector2(986, 601)
+
+[node name="Dogramatahtasi9" parent="." unique_id=1860358111 instance=ExtResource("5_0csig")]
+position = Vector2(1215, 239)
+
+[node name="Dogramatahtasi15" parent="." unique_id=1481177995 instance=ExtResource("5_0csig")]
+position = Vector2(1215, 133)
+
+[node name="Dogramatahtasi10" parent="." unique_id=724203146 instance=ExtResource("5_0csig")]
+position = Vector2(1326, 239)
+
+[node name="Dogramatahtasi16" parent="." unique_id=1659721020 instance=ExtResource("5_0csig")]
+position = Vector2(1326, 133)
+
+[node name="Dogramatahtasi11" parent="." unique_id=1690268530 instance=ExtResource("5_0csig")]
+position = Vector2(1437, 239)
+
+[node name="Dogramatahtasi17" parent="." unique_id=311853863 instance=ExtResource("5_0csig")]
+position = Vector2(1437, 133)
+
+[node name="Dogramatahtasi12" parent="." unique_id=466427230 instance=ExtResource("5_0csig")]
+position = Vector2(1548, 239)
+
+[node name="Dogramatahtasi18" parent="." unique_id=2116346104 instance=ExtResource("5_0csig")]
+position = Vector2(1548, 133)
+
+[node name="Dogramatahtasi14" parent="." unique_id=824109373 instance=ExtResource("5_0csig")]
+position = Vector2(1548, 239)
+
+[node name="Dogramatahtasi19" parent="." unique_id=1180415453 instance=ExtResource("5_0csig")]
+position = Vector2(1873, 360)
+
+[node name="Dogramatahtasi20" parent="." unique_id=1183784945 instance=ExtResource("5_0csig")]
+position = Vector2(1930, 319)
+rotation = 1.5707964
+
+[node name="Dogramatahtasi7" parent="." unique_id=658163036 instance=ExtResource("5_0csig")]
+position = Vector2(877, 601)
+
+[node name="CrowdedGuys" parent="." unique_id=728476876 instance=ExtResource("4_wq6ph")]
+position = Vector2(1309, 191.99998)
+scale = Vector2(0.42750236, 0.42750236)
+
+[node name="Guard" parent="." unique_id=1140256150 instance=ExtResource("5_b5qur")]
+position = Vector2(401, 364)
+force = Vector2(1000, 0)
+
+[node name="Guard2" parent="." unique_id=1574484385 instance=ExtResource("5_b5qur")]
+position = Vector2(1526, 197)
+
+[node name="Dogramatahtasi3" parent="." unique_id=1482405095 instance=ExtResource("5_0csig")]
+position = Vector2(929, 454)
+rotation = 1.5707964
+
+[node name="Dogramatahtasi21" parent="." unique_id=381461165 instance=ExtResource("5_0csig")]
+position = Vector2(1161, 85)
+rotation = 1.5707964
+
+[node name="Dogramatahtasi13" parent="." unique_id=211749189 instance=ExtResource("5_0csig")]
+position = Vector2(929, 346)
+rotation = 1.5707964
+
+[node name="Spider" parent="." unique_id=2090633716 instance=ExtResource("7_idk24")]
+position = Vector2(941.00006, 572)
+scale = Vector2(0.7774275, 0.7774275)
+
+[node name="Satir" parent="." unique_id=367886072 instance=ExtResource("9_3v2qo")]
+position = Vector2(1167, 426)
+speed = 0.3
+
+[node name="BoostPipe" parent="." unique_id=417493818 instance=ExtResource("2_3v2qo")]
+position = Vector2(1091, 575)
+force = Vector2(0, -700)
+
+[node name="BoostPipe2" parent="." unique_id=193068835 instance=ExtResource("2_3v2qo")]
+position = Vector2(1009, 366)
+force = Vector2(300, -700)
+
+[node name="Door" parent="." unique_id=43146195 instance=ExtResource("6_50nsi")]
+position = Vector2(1887, 328)
+destination_scene_name = "DreamALevel3"
+
 [node name="Character" parent="." unique_id=749380958 instance=ExtResource("7_vmb0w")]
-position = Vector2(540, 377)
+position = Vector2(550, 381.00003)
+floor_snap_length = 0.5
 
 [node name="shader" type="CanvasLayer" parent="." unique_id=822162353]
 

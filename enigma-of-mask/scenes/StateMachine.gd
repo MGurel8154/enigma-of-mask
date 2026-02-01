@@ -1,14 +1,12 @@
 extends Node
 
 var game_flow = [
-    "main_menu",
-    "presenting_a",
-    "bedroom_a",
-    "dream_a",
-    "dream_a_level_1",
-    "presenting_b",
-    "bedroom_b",
-    "dream_b",
+    "MainMenu",
+    "PresentingA",
+    "BedroomA",
+    "DreamA",
+    "DreamALevel1",
+    "DreamALevel2",
 ]
 var current_flow_index = 0
 

@@ -1,6 +1,7 @@
 [gd_scene format=3 uid="uid://ciosiybhxt41k"]
 
 [ext_resource type="Script" uid="uid://cd3wx57bs8qkm" path="res://nodes/talking_guy/crowded/crowded_guys.gd" id="1_7o600"]
+[ext_resource type="Texture2D" uid="uid://jdsjb0gjagva" path="res://crowd + spider animasyon/insans.png" id="2_arbsk"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_lo7vg"]
 size = Vector2(176.75015, 183.65225)
@@ -10,6 +11,21 @@ size = Vector2(70, 184)
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_arbsk"]
 size = Vector2(51, 184)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_eta2y"]
+atlas = ExtResource("2_arbsk")
+region = Rect2(0, 0, 128, 128)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_6g6n2"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_eta2y")
+}],
+"loop": true,
+"name": &"default",
+"speed": 5.0
+}]
 
 [node name="CrowdedGuys" type="Node2D" unique_id=728476876]
 script = ExtResource("1_7o600")
@@ -33,6 +49,11 @@ collision_mask = 128
 [node name="phase2col" type="CollisionShape2D" parent="phase2" unique_id=136239974]
 position = Vector2(60.5, 0)
 shape = SubResource("RectangleShape2D_arbsk")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=836326612]
+position = Vector2(9.15, 10.81)
+scale = Vector2(1.87, 1.87)
+sprite_frames = SubResource("SpriteFrames_6g6n2")
 
 [connection signal="body_entered" from="enterance" to="." method="_on_enterance_body_entered"]
 [connection signal="body_exited" from="enterance" to="." method="_on_enterance_body_exited"]

@@ -93,8 +93,8 @@ font_size = 24
 
 [node name="DreamA" type="Node2D" unique_id=1942246916]
 script = ExtResource("1_51nnb")
-camera_focus_time = 4
-first_phase_time = 15
+camera_focus_time = 3
+first_phase_time = 12
 
 [node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=994219300]
 layer = -10
@@ -138,6 +138,7 @@ frame_durations = Dictionary[int, float]({
 
 [node name="Character" parent="." unique_id=749380958 instance=ExtResource("4_b2l01")]
 position = Vector2(565, 455.00003)
+cam_zoom = 2
 
 [node name="Ground" type="StaticBody2D" parent="." unique_id=2024717691]
 position = Vector2(559, 228.00002)

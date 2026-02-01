@@ -37,4 +37,4 @@ func get_phase2():
 
 func _on_character_mask_changed(current_mask):
     if current_mask == "mask_down" and on_phase_2:
-        SceneManager.goto_scene(StateMachine.next_scene_name()) 
+        SceneManager.goto_scene("DreamALevel1") 

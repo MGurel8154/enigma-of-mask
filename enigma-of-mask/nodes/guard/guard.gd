@@ -2,16 +2,27 @@ extends Node2D
 
 var projectile = preload("res://nodes/guard/projectile.tscn")
 
-@export var projectile_lifetime: int = 3
 @export var force: Vector2 = Vector2(1000, -100) 
 
+var do_shoot = true
+
+func _ready() -> void:
+    StateMachine.on_mask_changed.connect(_on_mask_changed)
+
 func Throw():
+    if not do_shoot:
+        return
+
     var new: RigidBody2D = projectile.instantiate()
     add_child(new)
     new.apply_impulse(force)
 
-    await get_tree().create_timer(projectile_lifetime).timeout
-    new.queue_free()
 
 func _on_throw_timer_timeout() -> void:
     Throw()
+
+func _on_mask_changed(current_mask):
+    if current_mask == "black_mask":
+        do_shoot = false    
+    else:
+        do_shoot = true

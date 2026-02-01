@@ -8,6 +8,8 @@ var can_control:= true
 @onready var camera: Camera2D = get_node("Camera2D")
 @onready var animated_sprite: AnimatedSprite2D = get_node("AnimatedSprite2D")
 
+@onready var can_control_timeout = get_node("CanControlTimeout")
+
 @export var cam_zoom: int = 3
 
 enum masks { GAS_MASK, BLACK_MASK, NO_MASK }
@@ -29,6 +31,7 @@ func _ready() -> void:
     change_to_mask(masks.NO_MASK)
     camera.zoom = cam_zoom*Vector2.ONE
     $MaskTimeout.timeout.connect(_on_mask_timeout_ended)
+    can_control_timeout.timeout.connect(_on_can_control_timeout_ended)
 
 signal mask_changed(current_mask)
 
@@ -109,7 +112,7 @@ func bounce():
     velocity.y = JUMP_VELOCITY
 
 func death():
-    SceneManager.goto_scene(StateMachine.game_flow[StateMachine.current_flow_index])
+    SceneManager.goto_scene(get_tree().root.get_child(-1).name)
 
 func boost(force):
     camera.shake_camera.emit(false)
@@ -117,3 +120,5 @@ func boost(force):
 
 func _on_mask_timeout_ended():
     mask_timeout = false
+func _on_can_control_timeout_ended():
+    can_control = true

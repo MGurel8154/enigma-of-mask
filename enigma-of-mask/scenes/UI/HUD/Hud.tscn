@@ -67,7 +67,6 @@ label_settings = SubResource("LabelSettings_1cu1m")
 [node name="TextureProgressBar" type="TextureProgressBar" parent="CanvasLayer/VBoxContainer" unique_id=910556256]
 custom_minimum_size = Vector2(0, 10)
 layout_mode = 2
-value = 50.0
 nine_patch_stretch = true
 texture_under = SubResource("GradientTexture1D_1cu1m")
 texture_progress = SubResource("GradientTexture1D_gwqts")

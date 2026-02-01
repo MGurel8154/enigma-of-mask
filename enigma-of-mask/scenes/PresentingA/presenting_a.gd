@@ -8,7 +8,7 @@ func _ready():
     $CanvasLayer2/AnimationPlayer.play("fade_in")
 
 func _animation_ended():
-    SceneManager.goto_scene(StateMachine.next_scene_name())
+    SceneManager.goto_scene("BedroomA")
 
 func _on_frame(frame):
     if frame == 1:

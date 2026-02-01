@@ -1,0 +1,243 @@
+[gd_scene format=3 uid="uid://dgv4haymep7by"]
+
+[ext_resource type="Script" uid="uid://dbiu46ad1h1pw" path="res://scenes/death_space.gd" id="1_xmasc"]
+[ext_resource type="PackedScene" uid="uid://dpikbiksjp140" path="res://scenes/UI/HUD/Hud.tscn" id="2_ophjb"]
+[ext_resource type="PackedScene" uid="uid://b2nraph5vj8g3" path="res://nodes/dograma/dogramatahtasi.tscn" id="3_44yy4"]
+[ext_resource type="PackedScene" uid="uid://ciosiybhxt41k" path="res://nodes/talking_guy/crowded/crowded_guys.tscn" id="4_l1pjr"]
+[ext_resource type="PackedScene" uid="uid://jj6nw55m7kk2" path="res://nodes/guard/guard.tscn" id="5_ok7uy"]
+[ext_resource type="PackedScene" uid="uid://c5qvs1giwbjcn" path="res://nodes/spider/Spider.tscn" id="6_c1ooc"]
+[ext_resource type="PackedScene" uid="uid://c45icbahdwmi6" path="res://nodes/satır/Satir.tscn" id="7_nlkjk"]
+[ext_resource type="PackedScene" uid="uid://c4uret1vcw8sh" path="res://nodes/boost_pipe/boost_pipe.tscn" id="8_bywae"]
+[ext_resource type="PackedScene" uid="uid://t5ffknvt7e24" path="res://nodes/character_body/character_body_2d.tscn" id="10_fc4a1"]
+[ext_resource type="Shader" uid="uid://bkqp30vowwktk" path="res://shaders/crt_vhs.gdshader" id="11_2i48m"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_csm83"]
+size = Vector2(5983, 163)
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_rddvt"]
+shader = ExtResource("11_2i48m")
+shader_parameter/brightness = 1.02
+shader_parameter/contrast = 1.08
+shader_parameter/saturation = 1.1
+shader_parameter/gamma = 1.05
+shader_parameter/curvature = 0.10000000475
+shader_parameter/corner_soften = 0.06
+shader_parameter/vignette = 0.38
+shader_parameter/scanline_strength = 0.95
+shader_parameter/scanline_density = 1.15
+shader_parameter/interlace_strength = 0.2
+shader_parameter/mask_strength = 0.22
+shader_parameter/mask_scale = 1.0
+shader_parameter/chroma_offset_px = 1.6
+shader_parameter/luma_smear_px = 2.2
+shader_parameter/jitter_px = 1.8
+shader_parameter/wobble_px = 1.5
+shader_parameter/tape_noise = 0.22
+shader_parameter/tape_lines = 0.35
+shader_parameter/roll_speed = 0.1
+shader_parameter/roll_strength = 0.15
+shader_parameter/glow_strength = 0.25
+shader_parameter/glow_threshold = 0.5050000239875
+
+[node name="DreamALevel3" type="Node2D" unique_id=455312894]
+
+[node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=378238363]
+layer = -23
+
+[node name="ColorRect" type="ColorRect" parent="CanvasLayer" unique_id=310762015]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.12156863, 0.12156863, 0.12156863, 1)
+metadata/_edit_use_anchors_ = true
+
+[node name="Ground" type="StaticBody2D" parent="." unique_id=1566421379]
+collision_layer = 3
+collision_mask = 192
+
+[node name="Death" type="Area2D" parent="." unique_id=1819142236]
+collision_layer = 0
+collision_mask = 128
+script = ExtResource("1_xmasc")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Death" unique_id=1571924426]
+position = Vector2(1021.5, 982.5)
+shape = SubResource("RectangleShape2D_csm83")
+
+[node name="Hud" parent="." unique_id=409540075 instance=ExtResource("2_ophjb")]
+
+[node name="shader" type="CanvasLayer" parent="." unique_id=822162353]
+
+[node name="ColorRect" type="ColorRect" parent="shader" unique_id=1333118425]
+material = SubResource("ShaderMaterial_rddvt")
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Dogramatahtasi" parent="." unique_id=1102712103 instance=ExtResource("3_44yy4")]
+position = Vector2(566, 410)
+
+[node name="BoostPipe" parent="." unique_id=417493818 instance=ExtResource("8_bywae")]
+position = Vector2(665, 406)
+force = Vector2(0, -500)
+
+[node name="BoostPipe2" parent="." unique_id=2140428280 instance=ExtResource("8_bywae")]
+position = Vector2(765, 343)
+force = Vector2(0, -500)
+
+[node name="BoostPipe3" parent="." unique_id=399911583 instance=ExtResource("8_bywae")]
+position = Vector2(862, 287)
+force = Vector2(0, -500)
+
+[node name="BoostPipe4" parent="." unique_id=309780197 instance=ExtResource("8_bywae")]
+position = Vector2(960, 239)
+force = Vector2(0, -500)
+
+[node name="BoostPipe5" parent="." unique_id=1740798723 instance=ExtResource("8_bywae")]
+position = Vector2(1370, 177)
+force = Vector2(0, -500)
+
+[node name="BoostPipe6" parent="." unique_id=1243999317 instance=ExtResource("8_bywae")]
+position = Vector2(1544, 522)
+force = Vector2(0, -500)
+
+[node name="Dogramatahtasi2" parent="." unique_id=1672653016 instance=ExtResource("3_44yy4")]
+position = Vector2(1143, 203)
+
+[node name="Dogramatahtasi3" parent="." unique_id=1059824157 instance=ExtResource("3_44yy4")]
+position = Vector2(1255, 203)
+
+[node name="Dogramatahtasi4" parent="." unique_id=1841169922 instance=ExtResource("3_44yy4")]
+position = Vector2(1366, 203)
+
+[node name="Dogramatahtasi6" parent="." unique_id=1757344846 instance=ExtResource("3_44yy4")]
+position = Vector2(1471, 103)
+
+[node name="Dogramatahtasi7" parent="." unique_id=61271582 instance=ExtResource("3_44yy4")]
+position = Vector2(1503, 56)
+rotation = 1.5707964
+
+[node name="Dogramatahtasi5" parent="." unique_id=1190291335 instance=ExtResource("3_44yy4")]
+position = Vector2(1479, 297)
+
+[node name="Dogramatahtasi8" parent="." unique_id=1428125970 instance=ExtResource("3_44yy4")]
+position = Vector2(1374, 429)
+
+[node name="Dogramatahtasi12" parent="." unique_id=1863764577 instance=ExtResource("3_44yy4")]
+position = Vector2(1266, 429)
+
+[node name="Dogramatahtasi11" parent="." unique_id=375032340 instance=ExtResource("3_44yy4")]
+position = Vector2(1214, 382)
+rotation = 1.5707964
+
+[node name="Dogramatahtasi9" parent="." unique_id=872485426 instance=ExtResource("3_44yy4")]
+position = Vector2(1482, 429)
+
+[node name="Dogramatahtasi10" parent="." unique_id=1994328712 instance=ExtResource("3_44yy4")]
+position = Vector2(1482, 547)
+
+[node name="Dogramatahtasi13" parent="." unique_id=1853035730 instance=ExtResource("3_44yy4")]
+position = Vector2(1373, 547)
+
+[node name="Dogramatahtasi14" parent="." unique_id=1987923966 instance=ExtResource("3_44yy4")]
+position = Vector2(1264, 547)
+
+[node name="Dogramatahtasi15" parent="." unique_id=1563320757 instance=ExtResource("3_44yy4")]
+position = Vector2(1264, 547)
+
+[node name="Dogramatahtasi18" parent="." unique_id=566571711 instance=ExtResource("3_44yy4")]
+position = Vector2(1373, 656)
+
+[node name="Dogramatahtasi24" parent="." unique_id=752048022 instance=ExtResource("3_44yy4")]
+position = Vector2(1482, 656)
+
+[node name="Dogramatahtasi25" parent="." unique_id=779476681 instance=ExtResource("3_44yy4")]
+position = Vector2(1593, 656)
+
+[node name="Dogramatahtasi26" parent="." unique_id=101698874 instance=ExtResource("3_44yy4")]
+position = Vector2(1961, 743)
+
+[node name="Dogramatahtasi33" parent="." unique_id=1809394201 instance=ExtResource("3_44yy4")]
+position = Vector2(2069, 743)
+
+[node name="Dogramatahtasi27" parent="." unique_id=1187974660 instance=ExtResource("3_44yy4")]
+position = Vector2(1592, 548)
+
+[node name="Dogramatahtasi28" parent="." unique_id=1952841009 instance=ExtResource("3_44yy4")]
+position = Vector2(1621, 499)
+rotation = 1.5707964
+
+[node name="Dogramatahtasi29" parent="." unique_id=34657441 instance=ExtResource("3_44yy4")]
+position = Vector2(1621, 389)
+rotation = 1.5707964
+
+[node name="Dogramatahtasi30" parent="." unique_id=1436825887 instance=ExtResource("3_44yy4")]
+position = Vector2(1621, 281)
+rotation = 1.5707964
+
+[node name="Dogramatahtasi31" parent="." unique_id=342113692 instance=ExtResource("3_44yy4")]
+position = Vector2(1621, 172)
+rotation = 1.5707964
+
+[node name="Dogramatahtasi32" parent="." unique_id=921980156 instance=ExtResource("3_44yy4")]
+position = Vector2(1621, 61)
+rotation = 1.5707964
+
+[node name="Dogramatahtasi19" parent="." unique_id=664370088 instance=ExtResource("3_44yy4")]
+position = Vector2(1264, 656)
+
+[node name="Dogramatahtasi21" parent="." unique_id=1574289676 instance=ExtResource("3_44yy4")]
+position = Vector2(1156, 656)
+
+[node name="Dogramatahtasi20" parent="." unique_id=1489196071 instance=ExtResource("3_44yy4")]
+position = Vector2(1264, 656)
+
+[node name="Dogramatahtasi16" parent="." unique_id=1924055055 instance=ExtResource("3_44yy4")]
+position = Vector2(1077, 521)
+rotation = 1.5707964
+
+[node name="Dogramatahtasi17" parent="." unique_id=80095954 instance=ExtResource("3_44yy4")]
+position = Vector2(1077, 632)
+rotation = 1.5707964
+
+[node name="Dogramatahtasi22" parent="." unique_id=1665792922 instance=ExtResource("3_44yy4")]
+position = Vector2(1077, 521)
+rotation = 1.5707964
+
+[node name="Dogramatahtasi23" parent="." unique_id=1041239418 instance=ExtResource("3_44yy4")]
+position = Vector2(1077, 632)
+rotation = 1.5707964
+
+[node name="Spider" parent="." unique_id=2090633716 instance=ExtResource("6_c1ooc")]
+position = Vector2(1231, 169)
+
+[node name="Satir" parent="." unique_id=367886072 instance=ExtResource("7_nlkjk")]
+position = Vector2(1341, 314)
+scale = Vector2(0.5265903, 0.5265903)
+
+[node name="Spider2" parent="." unique_id=1237260881 instance=ExtResource("6_c1ooc")]
+position = Vector2(1447, 397)
+
+[node name="Spider3" parent="." unique_id=652672666 instance=ExtResource("6_c1ooc")]
+position = Vector2(1242, 514)
+
+[node name="CrowdedGuys" parent="." unique_id=728476876 instance=ExtResource("4_l1pjr")]
+position = Vector2(1361, 617)
+scale = Vector2(0.3475952, 0.3475952)
+
+[node name="Guard" parent="." unique_id=1140256150 instance=ExtResource("5_ok7uy")]
+position = Vector2(1601, 614)
+force = Vector2(1000, 0)
+
+[node name="Character" parent="." unique_id=749380958 instance=ExtResource("10_fc4a1")]
+position = Vector2(1792.0001, 604)
+floor_snap_length = 0.5
+
+[node name="Satir2" parent="." unique_id=651393440 instance=ExtResource("7_nlkjk")]
+position = Vector2(1695, 752)
+
+[connection signal="body_entered" from="Death" to="Death" method="_on_body_entered"]

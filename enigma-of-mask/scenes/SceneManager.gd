@@ -1,12 +1,13 @@
 extends Node
 
 var scene_dictionary = {
-    "main_menu": "res://scenes/UI/MainMenu/MainMenu.tscn", 
-    "presenting_a": "res://scenes/PresentingA/PresentingA.tscn", 
-    "bedroom_a": "res://scenes/BedroomA/BedroomA.tscn",
-    "dream_a": "res://scenes/DreamA/DreamA.tscn",
-    "test": "res://scenes/node_2d.tscn", 
-    "dream_a_level_1": "res://scenes/DreamALevel/DreamALevel1.tscn",
+    "MainMenu": "res://scenes/UI/MainMenu/MainMenu.tscn", 
+    "PresentingA": "res://scenes/PresentingA/PresentingA.tscn", 
+    "BedroomA": "res://scenes/BedroomA/BedroomA.tscn",
+    "DreamA": "res://scenes/DreamA/DreamA.tscn",
+    "DreamALevel1": "res://scenes/DreamALevel/DreamALevel1.tscn",
+    "DreamALevel2": "res://scenes/DreamALevel/DreamALevel2.tscn",
+    "Node2D": "res://scenes/node_2d.tscn", 
 }
 
 var active_scene = null
@@ -14,13 +15,17 @@ var active_scene = null
 func _ready():
     active_scene = get_tree().root.get_child(-1)
     if active_scene.name == "Game":
-        goto_scene(StateMachine.next_scene_name())
+        goto_scene("MainMenu")
+    else:
+        StateMachine.current_flow_index = StateMachine.game_flow.find(name)
+
 
 func goto_scene(name):
     var path = scene_dictionary[name]
     if path == null:
         return
     _deferred_goto_scene.call_deferred(path)
+    StateMachine.current_flow_index = StateMachine.game_flow.find(name)
 
 func _deferred_goto_scene(path):
     active_scene.free()
