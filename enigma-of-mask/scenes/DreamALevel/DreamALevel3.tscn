@@ -1,5 +1,6 @@
 [gd_scene format=3 uid="uid://dgv4haymep7by"]
 
+[ext_resource type="Script" uid="uid://dcvusqpu503be" path="res://scenes/DreamALevel/dream_a_level_3.gd" id="1_44yy4"]
 [ext_resource type="Script" uid="uid://dbiu46ad1h1pw" path="res://scenes/death_space.gd" id="1_xmasc"]
 [ext_resource type="PackedScene" uid="uid://dpikbiksjp140" path="res://scenes/UI/HUD/Hud.tscn" id="2_ophjb"]
 [ext_resource type="PackedScene" uid="uid://b2nraph5vj8g3" path="res://nodes/dograma/dogramatahtasi.tscn" id="3_44yy4"]
@@ -42,6 +43,7 @@ shader_parameter/glow_strength = 0.25
 shader_parameter/glow_threshold = 0.5050000239875
 
 [node name="DreamALevel3" type="Node2D" unique_id=455312894]
+script = ExtResource("1_44yy4")
 
 [node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=378238363]
 layer = -23
@@ -52,7 +54,7 @@ anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
-color = Color(0.12156863, 0.12156863, 0.12156863, 1)
+color = Color(0.6668104, 0.7274355, 1, 0.61960787)
 metadata/_edit_use_anchors_ = true
 
 [node name="Ground" type="StaticBody2D" parent="." unique_id=1566421379]

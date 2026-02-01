@@ -23,6 +23,7 @@ config/icon="res://icon.svg"
 
 SceneManager="*uid://c1pxspdu1mtf"
 StateMachine="*uid://dc8t1488m776i"
+Music="*uid://d2ldmim8qluic"
 
 [display]
 
