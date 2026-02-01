@@ -5,7 +5,7 @@
 
 [sub_resource type="Curve2D" id="Curve2D_3suwb"]
 _data = {
-"points": PackedVector2Array(0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 46, -2, 0, 0, 0, 0, 144, 0)
+"points": PackedVector2Array(0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 46, 0, 0, 0, 0, 0, 48, 0)
 }
 point_count = 3
 
