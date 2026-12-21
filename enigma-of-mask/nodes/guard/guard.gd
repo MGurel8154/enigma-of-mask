@@ -14,6 +14,7 @@ func Throw():
         return
 
     var new: RigidBody2D = projectile.instantiate()
+    new.direction = signf(force.x)
     add_child(new)
     new.apply_impulse(force)
 
