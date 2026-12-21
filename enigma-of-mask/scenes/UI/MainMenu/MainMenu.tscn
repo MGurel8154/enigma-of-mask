@@ -39,7 +39,7 @@ script = ExtResource("1_3h7gc")
 stream = ExtResource("4_4vh8y")
 autoplay = true
 bus = &"Music"
-parameters/looping = false
+parameters/looping = true
 
 [node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=1492323441]
 

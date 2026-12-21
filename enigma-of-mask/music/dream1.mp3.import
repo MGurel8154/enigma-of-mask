@@ -12,7 +12,7 @@ dest_files=["res://.godot/imported/dream1.mp3-7aa186d36c319ae69178e3cde5204258.m
 
 [params]
 
-loop=false
+loop=true
 loop_offset=0
 bpm=0
 beat_count=0

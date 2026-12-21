@@ -12,7 +12,7 @@ dest_files=["res://.godot/imported/breakkk.mp3-b353a05f07719403a9665c72df449bd6.
 
 [params]
 
-loop=false
+loop=true
 loop_offset=0
 bpm=0
 beat_count=0
