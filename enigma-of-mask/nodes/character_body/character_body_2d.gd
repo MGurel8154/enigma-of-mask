@@ -1,9 +1,11 @@
 extends CharacterBody2D
 
-var SPEED = 150.0
+const BASE_SPEED = 150.0
+var SPEED = BASE_SPEED
 const JUMP_VELOCITY = -300.0
 const BOOST_VELOCITY = -800.0
 var can_control:= true
+var pushed_by_crowd = false
 
 @onready var camera: Camera2D = get_node("Camera2D")
 @onready var animated_sprite: AnimatedSprite2D = get_node("AnimatedSprite2D")
@@ -31,6 +33,7 @@ func _ready() -> void:
     change_to_mask(masks.NO_MASK)
     camera.zoom = cam_zoom*Vector2.ONE
     $MaskTimeout.timeout.connect(_on_mask_timeout_ended)
+    can_control_timeout.one_shot = true
     can_control_timeout.timeout.connect(_on_can_control_timeout_ended)
 
 signal mask_changed(current_mask)
@@ -103,6 +106,10 @@ func change_to_mask(mask: masks, do_timeout: bool = true):
         $CanvasLayer/Vignette.show()
     current_mask = mask
 
+    # The crowd can't push someone it doesn't notice
+    if mask == masks.BLACK_MASK and pushed_by_crowd:
+        regain_control()
+
     mask_timeout = true
     $MaskTimeout.start()
 
@@ -118,7 +125,17 @@ func boost(force):
     camera.shake_camera.emit(false)
     velocity = force
 
+func lose_control(duration: float, by_crowd: bool = false):
+    can_control = false
+    pushed_by_crowd = by_crowd
+    can_control_timeout.start(duration)
+
+func regain_control():
+    can_control_timeout.stop()
+    can_control = true
+    pushed_by_crowd = false
+
 func _on_mask_timeout_ended():
     mask_timeout = false
 func _on_can_control_timeout_ended():
-    can_control = true
+    regain_control()
