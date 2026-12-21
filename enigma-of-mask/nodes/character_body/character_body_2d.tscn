@@ -158,7 +158,7 @@ animations = [{
 "duration": 1.0,
 "texture": SubResource("AtlasTexture_xoqvp")
 }],
-"loop": true,
+"loop": 1,
 "name": &"black_mask_hover_down",
 "speed": 5.0
 }, {
@@ -166,7 +166,7 @@ animations = [{
 "duration": 1.0,
 "texture": SubResource("AtlasTexture_1cqn8")
 }],
-"loop": true,
+"loop": 1,
 "name": &"black_mask_hover_up",
 "speed": 5.0
 }, {
@@ -189,7 +189,7 @@ animations = [{
 "duration": 1.0,
 "texture": SubResource("AtlasTexture_mhfrx")
 }],
-"loop": true,
+"loop": 1,
 "name": &"black_mask_idle",
 "speed": 7.0
 }, {
@@ -203,7 +203,7 @@ animations = [{
 "duration": 1.0,
 "texture": SubResource("AtlasTexture_5edlp")
 }],
-"loop": true,
+"loop": 1,
 "name": &"black_mask_run",
 "speed": 7.0
 }, {
@@ -211,7 +211,7 @@ animations = [{
 "duration": 1.0,
 "texture": SubResource("AtlasTexture_3t0e6")
 }],
-"loop": true,
+"loop": 1,
 "name": &"gas_mask_hover_down",
 "speed": 5.0
 }, {
@@ -219,7 +219,7 @@ animations = [{
 "duration": 1.0,
 "texture": SubResource("AtlasTexture_6vk1c")
 }],
-"loop": true,
+"loop": 1,
 "name": &"gas_mask_hover_up",
 "speed": 5.0
 }, {
@@ -242,7 +242,7 @@ animations = [{
 "duration": 1.0,
 "texture": SubResource("AtlasTexture_djf2k")
 }],
-"loop": true,
+"loop": 1,
 "name": &"gas_mask_idle",
 "speed": 7.0
 }, {
@@ -256,7 +256,7 @@ animations = [{
 "duration": 1.0,
 "texture": SubResource("AtlasTexture_2srpi")
 }],
-"loop": true,
+"loop": 1,
 "name": &"gas_mask_run",
 "speed": 7.0
 }, {
@@ -264,7 +264,7 @@ animations = [{
 "duration": 1.0,
 "texture": SubResource("AtlasTexture_j0w2u")
 }],
-"loop": true,
+"loop": 1,
 "name": &"mask_down_hover_down",
 "speed": 5.0
 }, {
@@ -272,7 +272,7 @@ animations = [{
 "duration": 1.0,
 "texture": SubResource("AtlasTexture_6ma1m")
 }],
-"loop": true,
+"loop": 1,
 "name": &"mask_down_hover_up",
 "speed": 5.0
 }, {
@@ -295,7 +295,7 @@ animations = [{
 "duration": 1.0,
 "texture": SubResource("AtlasTexture_tb2re")
 }],
-"loop": true,
+"loop": 1,
 "name": &"mask_down_idle",
 "speed": 7.0
 }, {
@@ -309,7 +309,7 @@ animations = [{
 "duration": 1.0,
 "texture": SubResource("AtlasTexture_okm04")
 }],
-"loop": true,
+"loop": 1,
 "name": &"mask_down_run",
 "speed": 9.0
 }]
